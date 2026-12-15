@@ -38,11 +38,33 @@ async function book(){
 }
 const item=x=>({number:x.number,kind:x.pull_request?'PR':'issue',state:x.state,title:String(x.title||'').slice(0,200),updated:date(x.updated_at),url:WEB+(x.pull_request?'pull/':'issues/')+x.number});
 const commit=c=>({sha:sha(c.sha),time:date(c.commit?.committer?.date),title:String(c.commit?.message||'').split('\n')[0].slice(0,200),url:WEB+'commit/'+c.sha});
+// Fetch full pages before declaring a range complete. Pinned commit refs prevent
+// shifted pages. A cap or overlapping page is reported as a gap, never as success.
+async function pages(path,key){
+ const seen=new Set(),rows=[];
+ let overlap=false;
+ for(let page=1;page<=8;page++){
+  const data=await fallback(gh(path+'&page='+page),null);
+  if(!Array.isArray(data))return {rows,complete:false,pages:page};
+  for(const row of data){
+   if(!row[key]||seen.has(row[key])){overlap=true;continue}
+   seen.add(row[key]);rows.push(row);
+  }
+  if(data.length<100)return {rows,complete:!overlap,pages:page};
+ }
+ return {rows,complete:false,pages:8};
+}
 async function compare(head,details){
  const url=WEB+'compare/'+published+'...'+head;
  if(head===published)return {relation:'identical',url,count:0,complete:true,commits:[],files:[]};
- const x=await gh('/compare/'+published+'...'+head);
- const complete=x.status==='ahead'&&Array.isArray(x.files)&&x.files.length<300&&x.total_commits===x.commits?.length&&x.commits.at(-1)?.sha===head;
+ const path='/compare/'+published+'...'+head;
+ const x=await gh(path+'?per_page=100&page=1');
+ for(let n=2;n<=8&&x.commits.length<x.total_commits;n++){
+  const next=await fallback(gh(path+'?per_page=100&page='+n),null);
+  if(!next?.commits?.length)break;
+  x.commits.push(...next.commits);
+ }
+ const complete=x.status==='ahead'&&Array.isArray(x.files)&&x.files.length<300&&new Set(x.commits.map(c=>c.sha)).size===x.total_commits&&x.total_commits===x.commits?.length&&x.commits.at(-1)?.sha===head;
  const output={relation:x.status,url,count:x.total_commits,complete,filesCount:x.files?.length,commits:(x.commits||[]).map(commit)};
  let budget=54000;
  if(details)output.files=(x.files||[]).map(f=>{
@@ -53,19 +75,20 @@ async function compare(head,details){
 }
 export async function report(view){
  const now=new Date().toISOString(),since=new Date(Date.now()-9*86400000).toISOString();
- const [s,cur,pr,threads,week]=await Promise.all([
-  fallback(readState(),{storage:'unavailable'}),fallback(gh('/commits/main'),null),fallback(book(),null),
-  fallback(gh('/issues?per_page=100&state=open&sort=updated&direction=desc'),null),
-  view==='week'?Promise.all([fallback(gh('/commits?sha=main&per_page=100&since='+since),null),fallback(gh('/issues?state=all&sort=updated&direction=desc&per_page=100&since='+since),null)]):null
+ const tip=fallback(gh('/commits/main'),null);
+ const [s,cur,pr,threads,week,comparison]=await Promise.all([
+  fallback(readState(),{storage:'unavailable'}),tip,fallback(book(),null),
+  pages('/issues?per_page=100&state=open&sort=updated&direction=desc','number'),
+  view==='week'?Promise.all([tip.then(c=>sha(c?.sha)?pages('/commits?sha='+c.sha+'&per_page=100&since='+since,'sha'):{complete:false,rows:[],pages:0}),pages('/issues?state=all&sort=updated&direction=desc&per_page=100&since='+since,'number')]):null,
+  tip.then(c=>sha(c?.sha)?fallback(compare(c.sha,view==='changes'),null):null)
  ]);
  const head=sha(cur?.sha);
- const comparison=head?await fallback(compare(head,view==='changes'),null):null;
- const rows=Array.isArray(threads)?threads.map(item):null;
- const open=rows?{complete:rows.length<100,hash:digest(JSON.stringify(rows)),items:rows}:null;
+ const rows=threads.rows.map(item);
+ const open=threads.complete||rows.length?{complete:threads.complete,hash:digest(JSON.stringify(rows)),items:rows}:null;
  const result={schema:1,observed:now,published,head,latest:head?commit(cur):null,compare:comparison,print:pr,open,...s};
  if(week){
   const [commits,activity]=week;
-  result.week={since,complete:Boolean(commits&&activity&&commits.length<100&&activity.length<100),commits:commits?.map(commit)||null,activity:activity?.map(item)||null};
+  result.week={since,complete:commits.complete&&activity.complete,commitPages:commits.pages,issuePages:activity.pages,commits:commits.rows.map(commit),activity:activity.rows.map(item)};
  }
  result.coverage=comparison?.complete&&open?.complete&&pr&&(!week||result.week.complete)?'available':'partial';
  return result;
