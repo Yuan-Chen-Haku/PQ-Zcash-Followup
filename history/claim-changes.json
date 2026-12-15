@@ -1,0 +1,147 @@
+[
+  {
+    "id": "op-001",
+    "text": "txt-001",
+    "confidence": "high",
+    "attribution": "editorial",
+    "key": "lean",
+    "q": "新章节意味着证明已完成吗？",
+    "tag": "计划细化",
+    "old": "正文原先提到计划进行形式化验证。",
+    "now": "新设第 5 章，列出 Hinoki 验证器、恢复电路和账本性质的验证目标。",
+    "title": "形式化验证有了独立的研究计划",
+    "en": "A plan now names verification targets. It does not certify them.",
+    "reason": "目录和工作范围首次明确。原书仍称尚未写出机器检查证明。",
+    "limit": "计划细化不能替代证明，安全状态不能因此升级。",
+    "edge": [
+      "Hinoki",
+      "验证计划",
+      "验证目标"
+    ]
+  },
+  {
+    "id": "op-002",
+    "text": "txt-002",
+    "confidence": "high",
+    "attribution": "editorial",
+    "key": "rivals",
+    "q": "三种候选是否意味着选型已经完成？",
+    "tag": "范围扩大",
+    "old": "原书提示篇幅过于偏重 Kishu，后续将补充哈希路线。",
+    "now": "首页并列三种候选，区分已测的 Hinoki 原型和另两项性能模型。",
+    "title": "候选路线扩展到 Kishu、Hinoki 和 Tanuki",
+    "en": "Three candidates are named. Selection for the interim shielded protocol remains open.",
+    "reason": "阅读重点从单个方案移向不同路线的比较。Tanuki 另有按早期描述制作的变体实验，仍须与模型分开。",
+    "limit": "这次变化涉及研究范围。过渡期屏蔽协议依然没有选定证明系统。",
+    "edge": [
+      "Tanuki",
+      "Hinoki",
+      "沿用承诺方案"
+    ]
+  },
+  {
+    "id": "op-003",
+    "text": "txt-003",
+    "confidence": "high",
+    "attribution": "editorial",
+    "key": "band",
+    "q": "把证明收尾工作交给更快的机器就一定划算吗？",
+    "tag": "模型更新",
+    "old": "中间数据 13 MB，打开承诺耗时 0.269 秒，上传门槛超过 380 Mbit/s。",
+    "now": "数据缩至 7.8 MB，打开耗时 0.234 秒，门槛超过 260 Mbit/s。",
+    "title": "外包证明的带宽门槛再次下调",
+    "en": "The bandwidth threshold drops again for the same idealized offloading scenario.",
+    "reason": "这是 Kishu 单步、147 位档、假设协助端耗时为零的估算。数据量和本地用时要一起看。",
+    "limit": "网络传输仍可抵消计算节省。不要把这里的门槛套用在硬件钱包的小步骤上。"
+  },
+  {
+    "id": "op-004",
+    "text": "txt-004",
+    "confidence": "high",
+    "attribution": "editorial",
+    "key": "shape",
+    "q": "验证耗时真的不随参数变化吗？",
+    "tag": "范围收窄",
+    "old": "早期表述笼统地说验证耗时不受 opening 配置影响。",
+    "now": "复测中，这项观察仅针对码率、分支数与 grinding。网格形状会影响验证耗时。",
+    "title": "Hinoki 验证耗时有了更精确的条件",
+    "en": "Grid shape matters. The earlier replay result holds for specified changes only.",
+    "reason": "同一批比特可以铺成宽度不同的网格。验证者在列上做的工作会随布局改变。",
+    "limit": "原来的结论在特定参数下仍适用，不能推广到所有布局。",
+    "edge": [
+      "Hinoki",
+      "网格形状",
+      "影响验证耗时"
+    ]
+  },
+  {
+    "id": "op-006",
+    "text": "txt-006",
+    "confidence": "high",
+    "attribution": "editorial",
+    "key": "quality",
+    "q": "估算更快，能否据此淘汰一项实测方案？",
+    "tag": "评价标准",
+    "old": "为了防止估算值挤掉实测配置，旧模型把估算项放进要求更强安全假设的档位。",
+    "now": "性能证据与安全假设分开。比较时，数据依据至少同样充分，才可能排除另一配置。",
+    "title": "性能数据的依据成为独立比较条件",
+    "en": "Data quality is now independent of cryptographic assumptions. An estimate cannot displace a measurement.",
+    "reason": "作者指出，同一方案的密码假设不因测速方法而变。提交 c2e261a 改规则，c04482e 改表格，759caad 调整 170 位档的归类。",
+    "limit": "比较方式改变了。旧表需要重读，不能据此断定算法变得更安全。",
+    "edge": [
+      "性能比较",
+      "数据依据",
+      "独立考量"
+    ]
+  },
+  {
+    "id": "op-007",
+    "text": "txt-007",
+    "confidence": "high",
+    "attribution": "editorial",
+    "key": "tree",
+    "q": "为什么同一本书里有 27 层和 32 层？",
+    "tag": "前提修正",
+    "old": "旧成本模型把池内转账按停止新增票据的池计算，使用 27 层和静态上层。",
+    "now": "Ironwood 仍接收票据，池内转账按 32 层逐层计费，预留增长空间。",
+    "title": "Ironwood 池内转账改按 32 层估算",
+    "en": "A growing pool needs room for future notes. The correction concerns a model, not a network upgrade.",
+    "reason": "更正的对象是成本模型。§1.4.2 还保留了对 27 层的交叉描述，核查池内路径以 §3.2.2 的专门说明为准。",
+    "limit": "不能把这次纠正写成链上规则更改，也不能套用到已经关闭新增的资金池。",
+    "edge": [
+      "IronwoodJoinSplit",
+      "32 层",
+      "树深估算"
+    ]
+  },
+  {
+    "id": "op-008",
+    "text": "txt-008",
+    "confidence": "high",
+    "attribution": "editorial",
+    "key": "rule",
+    "q": "所有曲线加法都必须使用完整公式吗？",
+    "tag": "约束澄清",
+    "old": "原先将实现方式约束为一律使用完整加法。",
+    "now": "只要能独立排除例外，一些位置允许使用非完整加法。不同位置需要不同检查。",
+    "title": "曲线运算的安全要求得到澄清",
+    "en": "The implementation constraint was relaxed while preserving the safety goal.",
+    "reason": "标量范围可在部分场景排除例外，Sinsemilla 等场景则需额外约束。",
+    "limit": "安全目标保持不变。曲线运算的健全性不能依赖离散对数难解。"
+  },
+  {
+    "id": "op-009",
+    "text": "txt-009",
+    "confidence": "high",
+    "attribution": "editorial",
+    "key": "band",
+    "q": "把证明收尾工作交给更快的机器就一定划算吗？",
+    "tag": "模型更新",
+    "old": "数据量为 19 MB，打开耗时 0.295 秒，上传门槛超过 510 Mbit/s。",
+    "now": "数据量为 13 MB，打开耗时 0.269 秒，门槛超过 380 Mbit/s。",
+    "title": "Kishu 分工模型修正了传输成本",
+    "en": "At the 147-bit floor, the transfer threshold changes while the trade-off persists.",
+    "reason": "取 147 位档的单步 IronwoodJoinSplit。模型从本机节省的时间中扣除上传时间。",
+    "limit": "更快的协助端仍受上传带宽约束。后续修订再次调整数值。"
+  }
+]
