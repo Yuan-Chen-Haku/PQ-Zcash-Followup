@@ -66,7 +66,7 @@ assert(summaryPanel({...current,daily:{...current.daily,checkedAt:'2022-01-01T00
 const {default:handler,report}=await import('./api/research.js');
 const base=JSON.parse(fs.readFileSync('data/manifest.json')).published;
 const real=globalThis.fetch;
-let tip=base, broken=false, truncated=false;
+let overlap=false,tip=base, broken=false, truncated=false;
 process.env.PQZ_RESEARCH_READER='fixture';
 process.env.PQZ_RESEARCH_ID='ecfg_localtest';
 globalThis.fetch=async (url,opt)=>{
@@ -77,6 +77,10 @@ globalThis.fetch=async (url,opt)=>{
  assert(!opt.headers.Authorization);
  if(broken)return new Response('temporary error',{status:503});
  if(url.includes('print.html'))return new Response('<main>Post-Quantum Zcash Hinoki Zoodles'+' more content'.repeat(5000)+'</main>');
+ if(url.includes('/commits?')){
+  const page=Number(new URL(url).searchParams.get('page'));
+  return Response.json(Array.from({length:page===1?100:3},(_,i)=>({sha:(i+(page-1)*(overlap?99:100)).toString(16).padStart(40,'0')})));
+ }
  if(url.endsWith('commits/main'))return Response.json({sha:tip,commit:{message:'proof update'}});
  if(url.includes('/compare/'))return Response.json({status:'ahead',total_commits:truncated?2:1,commits:[{sha:tip}],files:[{filename:'book/src/index.md',patch:'+text'}]});
  return Response.json([]);
@@ -85,7 +89,9 @@ let result=await report('summary');
 assert.equal(result.coverage,'available');assert.equal(result.compare.count,0);assert.equal(result.storage,'available');
 assert(!JSON.stringify(result).includes('EXCLUDE_ME'));
 tip='c'.repeat(40);result=await report('changes');assert.equal(result.compare.files[0].patch,'+text');
-assert((await report('week')).week.complete);
+const multi=await report('week');assert(multi.week.complete);assert.equal(multi.week.commits.length,103);assert.equal(multi.week.commitPages,2);
+overlap=true;const incomplete=await report('week');assert.equal(incomplete.coverage,'partial');assert.equal(incomplete.week.commits.length,102);
+console.log('Multiple pages and overlapping page detection passed.');
 truncated=true;assert.equal((await report('changes')).coverage,'partial');
 broken=true;result=await report('summary');assert.equal(result.coverage,'partial');assert.equal(result.head,null);assert.equal(result.daily.checked,base);
 const reply={status(s){this.code=s;return this},json(){return this},setHeader(){}};

@@ -341,12 +341,12 @@ function summaryPanel(x){
  const late=d?.late??(d?.checkedAt&&Date.now()-Date.parse(d.checkedAt)>36*3600000);
  const stale=x?.published!==p||!x?.observed||Date.now()-Date.parse(x.observed)>36*3600000;
  const incomplete=!h||x?.coverage!=='available'||stale;
- let state=!x?'实时数据不可用':incomplete?'上游检查不完整':x.storage!=='available'?'研究记录暂不可用':d?.status==='partial'?'上次检查不完整':!c||!d?.checkedAt?'等待首次完整检查':late?'检查记录已过期':c!==h?'有待检查提交':p!==h||unpublished.length?'等待内容复核':d.printHash&&d.printHash!==x.print?.hash?'原书页面变化待核实':'已核对至当前提交';
+ let state=!x?'实时数据不可用':incomplete?'上游检查不完整':x.storage!=='available'?(x.storage==='unconfigured'?'仅显示上游数据':'研究记录暂不可用'):d?.status==='partial'?'上次检查不完整':!c||!d?.checkedAt?'等待首次完整检查':late?'检查记录已过期':c!==h?'有待检查提交':p!==h||unpublished.length?'等待内容复核':d.printHash&&d.printHash!==x.print?.hash?'原书页面变化待核实':'已核对至当前提交';
  const open=x?.open?.items||[],prs=open.filter(t=>t.kind==='PR').length;
  const count=x?.compare?.complete?x.compare.count:null;
  const cell=(label,body,note)=>'<div><small>'+label+'</small><div class="revisionVal">'+body+'</div><div class="small muted">'+note+'</div></div>';
  return '<section class="tracking"><div class="spread"><div class="row"><h2>研究状态</h2>'+tag(state,state==='已核对至当前提交'?'t4':'')+'</div>'+btn('refreshState',icon('sync',16)+' 重新读取','btn')+'</div>'+
- '<div class="revisionGrid">'+cell('官方仓库 · 最新提交',commitAnchor(h),h?'读取于 '+short(x.observed):'暂无可信读数')+cell('最近完整检查',commitAnchor(c),short(d?.checkedAt))+cell('已发布导读 · 上游基线',commitAnchor(p),'收录至 '+esc(recentRelease.editorialDate))+cell('待复核提交',unpublished.length||c?'<strong>'+unpublished.length+'</strong>':'<strong>—</strong>',count==null?'上游差异待核实':'相对基线新增 '+count+' 次提交')+'</div>'+
+ '<div class="revisionGrid">'+cell('官方仓库 · 最新提交',commitAnchor(h),h?'读取于 '+short(x.observed):'暂无可信读数')+cell('最近完整检查',commitAnchor(c),short(d?.checkedAt))+cell('已发布导读 · 上游基线',commitAnchor(p),'收录至 '+esc(recentRelease.editorialDate))+cell('待复核提交',unpublished.length||(c===h&&!incomplete)?'<strong>'+unpublished.length+'</strong>':'<strong>—</strong>',count==null?'上游差异待核实':'相对基线新增 '+count+' 次提交')+'</div>'+
  '<div class="trackerFoot">最近检查尝试　'+short(d?.attempt)+'　 ·　周报覆盖至　'+short(w?.end)+(w?.status==='partial'?'（未完整）':'')+'</div>'+
  '<div class="row researchLinks">'+(h?ext(git+'compare/'+p+'...'+h,'对照上游'):'')+ext(git+'commits/main/','提交记录')+ext(git+'pulls','未合并 PR'+(x?.open?' · '+prs:''))+ext(git+'issues','开放问题'+(x?.open?' · '+(open.length-prs):''))+'</div>'+
  (unpublished.length?'<div class="row small">待复核　'+unpublished.map(commitAnchor).join(' ')+'</div>':'')+
@@ -374,11 +374,12 @@ function archivePage(){
 
 function historyPage(){let e=Number(arg);if(arg!==undefined&&arg!==''&&C[e])return eventView(C[e]);
  historyTab=['text','view','sync','personal','status','reports'].includes(arg)?arg:'view';if(opt!==undefined&&last!==undefined&&+opt<+last&&V[+opt]&&V[+last]){from=+opt;to=+last}
- return pageTop('CHANGE LOG','演进记录','分别查看原文的改动和判断的变化，沿着证据追溯每一次修订。',A('history/status',icon('sync',16)+' 研究状态','btn'))+
+ return pageTop('CHANGE LOG','演进记录','分别查看原文的改动和判断的变化，沿着证据追溯每一次修订。',(historyTab==='status'?ext(git,'上游仓库','btn'):A('history/status',icon('sync',16)+' 研究状态','btn')))+
  '<div class="compareTabs">'+[['view','观点演变'],['text','原文修订'],['status','研究状态'],['reports','研究归档'],['sync','更新与快照'],['personal','个人复核']].map(([k,v])=>A('history/'+k+(['status','reports'].includes(k)?'':'/'+from+'/'+to),v,historyTab===k?'picked':'')).join('')+'</div>'+
  (historyTab==='status'?trackingPage():historyTab==='reports'?archivePage():historyTab==='personal'?'<div id="personal"></div>':historyTab==='sync'?'<div id="syncPanel"></div>':'<div class="ranges"><label>起始版本<select id="from" aria-label="起始版本">'+versionOptions(from)+'</select></label><label>截至版本<select id="to" aria-label="截至版本">'+versionOptions(to)+'</select></label><label>主题<select id="topic" aria-label="筛选主题"><option value="0">所有章节</option>'+chapters.map((x,i)=>'<option value="'+(i+1)+'">'+x+'</option>').join('')+'</select></label></div><div id="changes"></div>')
 }
 function setupHistory(){
+ const current=$('.compareTabs .picked');if(current?.parentElement){const tabs=current.parentElement;tabs.scrollLeft=Math.max(0,current.offsetLeft-tabs.offsetLeft-tabs.clientWidth/2+current.offsetWidth/2)}
  if(historyTab==='status'){refreshState();return}
  if(historyTab==='reports'){let anchor=document.getElementById('record-'+opt);if(anchor)anchor.scrollIntoView();return}
  if($('#personal')){showPersonal();return}if($('#syncPanel')){syncView();return}if(!$('#changes'))return;
