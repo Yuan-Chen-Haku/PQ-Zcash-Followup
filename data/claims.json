@@ -1,0 +1,113 @@
+[
+  {
+    "id": "lean",
+    "question": "形式化验证完成了哪些工作？",
+    "current": "新设第 5 章，列出 Hinoki 验证器、恢复电路和账本性质的验证目标。",
+    "scope": "计划细化不能替代证明，安全状态不能因此升级。",
+    "latestEvidence": "a4ed7e0904c89dab2f6b2e6542bf03669f4400f1",
+    "chapters": [
+      57,
+      58,
+      23,
+      42
+    ],
+    "timeline": [
+      "op-001"
+    ]
+  },
+  {
+    "id": "rivals",
+    "question": "候选证明系统的范围是否变化？",
+    "current": "首页并列三种候选，区分已测的 Hinoki 原型和另两项性能模型。",
+    "scope": "这次变化涉及研究范围。过渡期屏蔽协议依然没有选定证明系统。",
+    "latestEvidence": "7e8203d58d12104e3001901e33841208debe68d4",
+    "chapters": [
+      0,
+      4,
+      10,
+      24,
+      35
+    ],
+    "timeline": [
+      "op-002"
+    ]
+  },
+  {
+    "id": "band",
+    "question": "证明外包模型的带宽门槛是多少？",
+    "current": "数据缩至 7.8 MB，打开耗时 0.234 秒，门槛超过 260 Mbit/s。",
+    "scope": "网络传输仍可抵消计算节省。不要把这里的门槛套用在硬件钱包的小步骤上。",
+    "latestEvidence": "7e8203d58d12104e3001901e33841208debe68d4",
+    "chapters": [
+      1,
+      4,
+      55
+    ],
+    "timeline": [
+      "op-009",
+      "op-003"
+    ]
+  },
+  {
+    "id": "shape",
+    "question": "Hinoki 验证时间的结论适用于哪些条件？",
+    "current": "复测中，这项观察仅针对码率、分支数与 grinding。网格形状会影响验证耗时。",
+    "scope": "原来的结论在特定参数下仍适用，不能推广到所有布局。",
+    "latestEvidence": "65b854e5fb934ef75dcdbbb67472d8a5a8a242b5",
+    "chapters": [
+      12,
+      10,
+      3
+    ],
+    "timeline": [
+      "op-004"
+    ]
+  },
+  {
+    "id": "quality",
+    "question": "比较证明系统时，性能证据如何分级？",
+    "current": "性能证据与安全假设分开。比较时，数据依据至少同样充分，才可能排除另一配置。",
+    "scope": "比较方式改变了。旧表需要重读，不能据此断定算法变得更安全。",
+    "latestEvidence": "bfe5b8866f029ea949927eeef11756d03a6c501c",
+    "chapters": [
+      3,
+      12,
+      24,
+      30
+    ],
+    "timeline": [
+      "op-006"
+    ]
+  },
+  {
+    "id": "tree",
+    "question": "Ironwood 的性能估算采用什么树深？",
+    "current": "Ironwood 仍接收票据，池内转账按 32 层逐层计费，预留增长空间。",
+    "scope": "不能把这次纠正写成链上规则更改，也不能套用到已经关闭新增的资金池。",
+    "latestEvidence": "bfe5b8866f029ea949927eeef11756d03a6c501c",
+    "chapters": [
+      37,
+      12,
+      36,
+      53
+    ],
+    "timeline": [
+      "op-007"
+    ]
+  },
+  {
+    "id": "rule",
+    "question": "电路如何处理曲线加法的边界条件？",
+    "current": "只要能独立排除例外，一些位置允许使用非完整加法。不同位置需要不同检查。",
+    "scope": "安全目标保持不变。曲线运算的健全性不能依赖离散对数难解。",
+    "latestEvidence": "bfe5b8866f029ea949927eeef11756d03a6c501c",
+    "chapters": [
+      37,
+      12,
+      42
+    ],
+    "timeline": [
+      "op-008"
+    ]
+  }
+]

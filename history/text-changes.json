@@ -1,0 +1,190 @@
+[
+  {
+    "id": "txt-001",
+    "i": 0,
+    "v": 4,
+    "a": "formal verification",
+    "b": "Formal Verification · Verification Plan",
+    "at": "book/src/SUMMARY.md · 新增",
+    "ids": [
+      57,
+      58,
+      23,
+      42
+    ],
+    "type": "addition",
+    "commit": "a4ed7e0904c89dab2f6b2e6542bf03669f4400f1",
+    "pr": 61,
+    "source": "https://github.com/zcash/pqzcash/commit/a4ed7e0904c89dab2f6b2e6542bf03669f4400f1",
+    "discussion": "https://github.com/zcash/pqzcash/pull/61",
+    "node": "验证计划"
+  },
+  {
+    "id": "txt-002",
+    "i": 1,
+    "v": 3,
+    "a": "a particular lattice-based proof system, Kishu.",
+    "b": "Three proof system variants are leading candidates",
+    "at": "README.md · 第 18 行起",
+    "ids": [
+      0,
+      4,
+      10,
+      24,
+      35
+    ],
+    "type": "revision",
+    "commit": "7e8203d58d12104e3001901e33841208debe68d4",
+    "pr": 53,
+    "source": "https://github.com/zcash/pqzcash/commit/7e8203d58d12104e3001901e33841208debe68d4",
+    "discussion": "https://github.com/zcash/pqzcash/pull/53",
+    "node": "三项候选"
+  },
+  {
+    "id": "txt-003",
+    "i": 2,
+    "v": 3,
+    "a": "13 MB  ·  0.269 s  ·  >380 Mbit/s",
+    "b": "7.8 MB  ·  0.234 s  ·  >260 Mbit/s",
+    "at": "book/src/proof-systems.md · 参数摘录",
+    "ids": [
+      1,
+      4,
+      55
+    ],
+    "type": "metric",
+    "commit": "7e8203d58d12104e3001901e33841208debe68d4",
+    "pr": 53,
+    "source": "https://github.com/zcash/pqzcash/commit/7e8203d58d12104e3001901e33841208debe68d4",
+    "discussion": "https://github.com/zcash/pqzcash/pull/53",
+    "node": "门槛 260 Mbps"
+  },
+  {
+    "id": "txt-004",
+    "i": 3,
+    "v": 2,
+    "a": "the time does not move with the profile",
+    "b": "the rates, arity, or grinding",
+    "at": "PR #52 · 作者对措辞修改的说明",
+    "ids": [
+      12,
+      10,
+      3
+    ],
+    "type": "clarification",
+    "commit": "65b854e5fb934ef75dcdbbb67472d8a5a8a242b5",
+    "pr": 52,
+    "source": "https://github.com/zcash/pqzcash/commit/65b854e5fb934ef75dcdbbb67472d8a5a8a242b5",
+    "discussion": "https://github.com/zcash/pqzcash/pull/52",
+    "node": "网格影响"
+  },
+  {
+    "id": "txt-005",
+    "i": 4,
+    "v": 2,
+    "a": "The PCS Frontier",
+    "b": "Hinoki's Measurements and Estimates",
+    "at": "book/src/SUMMARY.md · 位置变动",
+    "ids": [
+      3,
+      10,
+      11,
+      12
+    ],
+    "type": "move",
+    "commit": "65b854e5fb934ef75dcdbbb67472d8a5a8a242b5",
+    "pr": 52,
+    "source": "https://github.com/zcash/pqzcash/commit/65b854e5fb934ef75dcdbbb67472d8a5a8a242b5",
+    "discussion": "https://github.com/zcash/pqzcash/pull/52",
+    "node": "章节迁移",
+    "annotation": {
+      "key": "move",
+      "q": "章节搬迁会使旧数据失效吗？",
+      "tag": "章节迁移",
+      "old": "Hinoki 的详细测量说明原本位于 PCS Frontier。",
+      "now": "测量说明移入独立小节，并新增算术化说明和引言。",
+      "title": "Hinoki 测量说明移入独立章节",
+      "en": "An existing write-up moved. The new analysis has its own record.",
+      "reason": "按问题继承历史。把原有材料的移动和本次增加的实验分开统计。",
+      "limit": "移动本身不改变原有测量结果。参数范围的修订另有记录。"
+    }
+  },
+  {
+    "id": "txt-006",
+    "i": 5,
+    "v": 1,
+    "a": "security assumption",
+    "b": "measured, calibrated, and modelled, and last estimated",
+    "at": "PR #50 · 三个关联提交",
+    "ids": [
+      3,
+      12,
+      24,
+      30
+    ],
+    "type": "criteria",
+    "commit": "bfe5b8866f029ea949927eeef11756d03a6c501c",
+    "pr": 50,
+    "source": "https://github.com/zcash/pqzcash/commit/bfe5b8866f029ea949927eeef11756d03a6c501c",
+    "discussion": "https://github.com/zcash/pqzcash/pull/50",
+    "node": "证据独立"
+  },
+  {
+    "id": "txt-007",
+    "i": 6,
+    "v": 1,
+    "a": "27 levels with a static cap",
+    "b": "MerkleRehashDepth = 32",
+    "at": "PR #50 · 树深参数摘录",
+    "ids": [
+      37,
+      12,
+      36,
+      53
+    ],
+    "type": "assumption",
+    "commit": "bfe5b8866f029ea949927eeef11756d03a6c501c",
+    "pr": 50,
+    "source": "https://github.com/zcash/pqzcash/commit/bfe5b8866f029ea949927eeef11756d03a6c501c",
+    "discussion": "https://github.com/zcash/pqzcash/pull/50",
+    "node": "按 32 层计"
+  },
+  {
+    "id": "txt-008",
+    "i": 7,
+    "v": 1,
+    "a": "complete additions",
+    "b": "soundness independent of discrete-log hardness",
+    "at": "PR #50 · 约束摘要",
+    "ids": [
+      37,
+      12,
+      42
+    ],
+    "type": "clarification",
+    "commit": "bfe5b8866f029ea949927eeef11756d03a6c501c",
+    "pr": 50,
+    "source": "https://github.com/zcash/pqzcash/commit/bfe5b8866f029ea949927eeef11756d03a6c501c",
+    "discussion": "https://github.com/zcash/pqzcash/pull/50",
+    "node": "加法约束"
+  },
+  {
+    "id": "txt-009",
+    "i": 8,
+    "v": 1,
+    "a": "19 MB  ·  0.295 s  ·  >510 Mbit/s",
+    "b": "13 MB  ·  0.269 s  ·  >380 Mbit/s",
+    "at": "book/src/proof-systems.md · 参数摘录",
+    "ids": [
+      1,
+      4,
+      55
+    ],
+    "type": "metric",
+    "commit": "bfe5b8866f029ea949927eeef11756d03a6c501c",
+    "pr": 50,
+    "source": "https://github.com/zcash/pqzcash/commit/bfe5b8866f029ea949927eeef11756d03a6c501c",
+    "discussion": "https://github.com/zcash/pqzcash/pull/50",
+    "node": "门槛 380 Mbps"
+  }
+]

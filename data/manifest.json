@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "editorialDate": "2026-12-15",
+  "source": "zcash/pqzcash",
+  "branch": "main",
+  "book": "https://zcash.github.io/pqzcash/",
+  "published": "a4ed7e0904c89dab2f6b2e6542bf03669f4400f1",
+  "versions": [
+    {
+      "sha": "5295ee84ce836c3fcc53118477b0c7a4205ba77d",
+      "label": "修订前",
+      "date": "12.09 前序",
+      "pr": 51,
+      "year": 2026
+    },
+    {
+      "sha": "bfe5b8866f029ea949927eeef11756d03a6c501c",
+      "label": "估算修正",
+      "date": "12.09",
+      "pr": 50,
+      "year": 2026
+    },
+    {
+      "sha": "65b854e5fb934ef75dcdbbb67472d8a5a8a242b5",
+      "label": "Hinoki 独立成章",
+      "date": "12.09",
+      "pr": 52,
+      "year": 2026
+    },
+    {
+      "sha": "7e8203d58d12104e3001901e33841208debe68d4",
+      "label": "三种候选",
+      "date": "12.11",
+      "pr": 53,
+      "year": 2026
+    },
+    {
+      "sha": "a4ed7e0904c89dab2f6b2e6542bf03669f4400f1",
+      "label": "验证计划",
+      "date": "12.15",
+      "pr": 61,
+      "year": 2026
+    }
+  ],
+  "reports": [
+    "2026-12-15-baseline"
+  ],
+  "coverage": "Selected editorial milestones only. Live inspection is independent.",
+  "status": "/api/research",
+  "files": [
+    "data/chapters.json",
+    "data/glossary.json",
+    "data/relations.json",
+    "data/claims.json",
+    "history/text-changes.json",
+    "history/claim-changes.json",
+    "history/reports/2026-12-15-baseline.json"
+  ]
+}

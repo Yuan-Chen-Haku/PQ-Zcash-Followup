@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-15-baseline",
+  "date": "2026-12-15",
+  "kind": "baseline",
+  "title": "首期导读 · 从性能模型到验证计划",
+  "en": "Research baseline · From performance models to verification plans",
+  "from": "5295ee84ce836c3fcc53118477b0c7a4205ba77d",
+  "to": "a4ed7e0904c89dab2f6b2e6542bf03669f4400f1",
+  "summary": "迁移首期导读中已发布的 9 项修订。带宽模型先后修正两次，章节迁移仅记入文本层。五个节点为精选样本，未声明覆盖区间内全部提交。",
+  "fact": "原书新增形式化验证计划，列出验证器、恢复电路与账本性质等目标。",
+  "interpretation": "验证计划更加具体，尚不能据此认定证明已经完成或协议已经选型。",
+  "question": "是否已经存在可独立复查的机器验证结果？这些结果覆盖哪些具体假设？",
+  "items": [
+    "txt-001",
+    "txt-002",
+    "txt-003",
+    "txt-004",
+    "txt-005",
+    "txt-006",
+    "txt-007",
+    "txt-008",
+    "txt-009"
+  ],
+  "references": [
+    "https://github.com/zcash/pqzcash/pull/61",
+    "https://zcash.github.io/pqzcash/formal-verification/verification-plan.html",
+    "https://github.com/zcash/pqzcash/compare/5295ee84ce836c3fcc53118477b0c7a4205ba77d...a4ed7e0904c89dab2f6b2e6542bf03669f4400f1"
+  ]
+}
