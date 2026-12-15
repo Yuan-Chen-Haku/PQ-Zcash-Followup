@@ -9,6 +9,8 @@ const sha=x=>typeof x==='string'&&/^[0-9a-f]{40}$/.test(x)?x:null;
 const hash=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x)?x:null;
 const digest=s=>createHash('sha256').update(s).digest('hex');
 const date=x=>typeof x==='string'&&x.length<36&&Number.isFinite(Date.parse(x))?new Date(x).toISOString():null;
+const day=x=>date(x)?.slice(0,10)||null;
+const number=n=>Number.isSafeInteger(n)&&n>=0?n:null;
 const status=x=>['ok','partial','pending'].includes(x)?x:'pending';
 async function read(url,headers={},asText=false){
  const r=await fetch(url,{headers,signal:AbortSignal.timeout(8500),redirect:'error'});
@@ -24,10 +26,10 @@ export async function readState(){
  const state=await read('https://edge-config.vercel.com/'+id+'/items',{Authorization:'Bearer '+token});
  const d=state.daily,w=state.weekly;
  if(!d||!w)throw Error('missing config');
- return {storage:'available',daily:{status:status(d.status),attempt:date(d.attempt),head:sha(d.head),checked:sha(d.checked),checkedAt:date(d.checkedAt),printHash:hash(d.printHash),openHash:hash(d.openHash),
+ return {storage:'available',daily:{status:status(d.status),attempt:day(d.attempt),head:sha(d.head),checked:sha(d.checked),checkedAt:day(d.checkedAt),late:!!date(d.checkedAt)&&Date.now()-Date.parse(d.checkedAt)>36*3600000,printHash:hash(d.printHash),openHash:hash(d.openHash),
  pending:Array.isArray(d.pending)?[...new Set(d.pending.map(sha).filter(Boolean))].slice(0,24):[],
- log:(Array.isArray(d.log)?d.log:[]).slice(0,14).map(x=>({at:date(x.at),status:status(x.status),sha:sha(x.sha)}))},
- weekly:{status:status(w.status),attempt:date(w.attempt),end:date(w.end),checked:sha(w.checked)}};
+ log:(Array.isArray(d.log)?d.log:[]).slice(0,14).map(x=>({at:day(x.at),status:status(x.status),sha:sha(x.sha)}))},
+ weekly:{status:status(w.status),attempt:day(w.attempt),end:day(w.end),checked:sha(w.checked)}};
 }
 async function book(){
  const html=await read(BOOK,{},true);
@@ -36,8 +38,9 @@ async function book(){
  const plain=main.replace(/<!--[\s\S]*?-->|<(script|style|nav|svg)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
  return {url:BOOK,hash:digest(plain),characters:plain.length};
 }
-const item=x=>({number:x.number,kind:x.pull_request?'PR':'issue',state:x.state,title:String(x.title||'').slice(0,200),updated:date(x.updated_at),url:WEB+(x.pull_request?'pull/':'issues/')+x.number});
-const commit=c=>({sha:sha(c.sha),time:date(c.commit?.committer?.date),title:String(c.commit?.message||'').split('\n')[0].slice(0,200),url:WEB+'commit/'+c.sha});
+// Report source pointers. Never mirror arbitrary issue or commit text.
+const item=x=>({number:number(x.number),kind:x.pull_request?'PR':'issue',state:['open','closed'].includes(x.state)?x.state:null,updated:date(x.updated_at),url:WEB+(x.pull_request?'pull/':'issues/')+number(x.number)});
+const commit=c=>({sha:sha(c.sha),time:date(c.commit?.committer?.date),url:WEB+'commit/'+sha(c.sha)});
 // Fetch full pages before declaring a range complete. Pinned commit refs prevent
 // shifted pages. A cap or overlapping page is reported as a gap, never as success.
 async function pages(path,key){
@@ -47,7 +50,7 @@ async function pages(path,key){
   const data=await fallback(gh(path+'&page='+page),null);
   if(!Array.isArray(data))return {rows,complete:false,pages:page};
   for(const row of data){
-   if(!row[key]||seen.has(row[key])){overlap=true;continue}
+   if(!(key==='sha'?sha(row[key]):number(row[key]))||seen.has(row[key])){overlap=true;continue}
    seen.add(row[key]);rows.push(row);
   }
   if(data.length<100)return {rows,complete:!overlap,pages:page};
@@ -64,13 +67,13 @@ async function compare(head,details){
   if(!next?.commits?.length)break;
   x.commits.push(...next.commits);
  }
- const complete=x.status==='ahead'&&Array.isArray(x.files)&&x.files.length<300&&new Set(x.commits.map(c=>c.sha)).size===x.total_commits&&x.total_commits===x.commits?.length&&x.commits.at(-1)?.sha===head;
- const output={relation:x.status,url,count:x.total_commits,complete,filesCount:x.files?.length,commits:(x.commits||[]).map(commit)};
- let budget=54000;
- if(details)output.files=(x.files||[]).map(f=>{
-  const patch=(f.patch||'').slice(0,Math.min(3500,budget));budget-=patch.length;
-  return {path:f.filename,change:f.status,added:f.additions,removed:f.deletions,patch,partial:!f.patch||patch.length!==f.patch.length};
- });
+ const complete=x.status==='ahead'&&x.commits.every(c=>sha(c.sha))&&Array.isArray(x.files)&&x.files.length<300&&new Set(x.commits.map(c=>c.sha)).size===x.total_commits&&x.total_commits===x.commits?.length&&x.commits.at(-1)?.sha===head;
+ const output={relation:['ahead','behind','diverged','identical'].includes(x.status)?x.status:null,url,count:number(x.total_commits),complete,filesCount:x.files?.length,commits:(x.commits||[]).map(commit)};
+ // Follow compare.url for filenames, original patches and full context.
+ if(details)output.files=(x.files||[]).map(f=>({
+  change:['added','removed','modified','renamed','copied','changed','unchanged'].includes(f.status)?f.status:null,
+  added:number(f.additions),removed:number(f.deletions),partial:true
+ }));
  return output;
 }
 export async function report(view){

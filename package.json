@@ -2,6 +2,6 @@
   "name": "pq-zcash-followup",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.mjs", "test": "node test.mjs" },
+  "scripts": { "build": "node build.mjs", "test": "node test.mjs", "privacy": "node privacy.mjs", "privacy:install": "node privacy.mjs --install" },
   "engines": { "node": ">=22" }
 }

@@ -2,6 +2,15 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
+import {checkText} from './privacy.mjs';
+const privateSample=['reader','example.org'].join('@');
+for(const value of [privateSample,privateSample.replace('@','%40'),['/Users','reader','book'].join('/'),
+ 'gh'+'p_'+'X'.repeat(24),['team','z'.repeat(21)].join('_'),['https://example.org/','?','token','=','X'].join(''),
+ ['+65','8888','8888'].join(' '),['https://github.com','example','PQ-Zcash-Followup'].join('/'),
+ ['-----BEGIN ','PRIVATE KEY-----'].join(''),['每'+'天','01'+'：02'].join(' ')]){
+ assert.throws(()=>checkText(value),e=>e.message.startsWith('Publication blocked')&&!e.message.includes(value));
+}
+checkText('https://github.com/zcash/pqzcash/commit/'+'a'.repeat(40));
 const html=fs.readFileSync('dist/index.html','utf-8');
 let source=html.split('<script>')[1].split('</script>')[0];
 let elements={},storage={};
@@ -72,7 +81,7 @@ process.env.PQZ_RESEARCH_ID='ecfg_localtest';
 globalThis.fetch=async (url,opt)=>{
  if(url.startsWith('https://edge-config.vercel.com/')){
   assert.equal(opt.headers.Authorization,'Bearer fixture');
-  return Response.json({daily:{checked:base,status:'ok',attempt:'2026-12-15T00:00:00Z',log:[],privateDraft:'EXCLUDE_ME'},weekly:{status:'pending'}});
+  return Response.json({daily:{checked:base,status:'ok',attempt:'2026-12-15T00:01:01Z',checkedAt:'2026-12-15T00:02:01Z',log:[{at:'2026-12-15T00:01:01Z',status:'ok',sha:base,secret:privateSample}],privateDraft:'EXCLUDE_ME'},weekly:{status:'pending',end:'2026-12-14T00:01:01Z'}});
  }
  assert(!opt.headers.Authorization);
  if(broken)return new Response('temporary error',{status:503});
@@ -81,15 +90,24 @@ globalThis.fetch=async (url,opt)=>{
   const page=Number(new URL(url).searchParams.get('page'));
   return Response.json(Array.from({length:page===1?100:3},(_,i)=>({sha:(i+(page-1)*(overlap?99:100)).toString(16).padStart(40,'0')})));
  }
- if(url.endsWith('commits/main'))return Response.json({sha:tip,commit:{message:'proof update'}});
- if(url.includes('/compare/'))return Response.json({status:'ahead',total_commits:truncated?2:1,commits:[{sha:tip}],files:[{filename:'book/src/index.md',patch:'+text'}]});
+ if(url.endsWith('commits/main'))return Response.json({sha:tip,commit:{message:privateSample}});
+ if(url.includes('/compare/'))return Response.json({status:'ahead',total_commits:truncated?2:1,commits:[{sha:tip}],files:[{filename:privateSample,patch:privateSample,additions:2,deletions:1,status:'modified'}]});
+ if(url.includes('/issues?'))return Response.json([{number:1,state:'open',title:privateSample}]);
  return Response.json([]);
 };
 let result=await report('summary');
 assert.equal(result.coverage,'available');assert.equal(result.compare.count,0);assert.equal(result.storage,'available');
 assert(!JSON.stringify(result).includes('EXCLUDE_ME'));
-tip='c'.repeat(40);result=await report('changes');assert.equal(result.compare.files[0].patch,'+text');
-const multi=await report('week');assert(multi.week.complete);assert.equal(multi.week.commits.length,103);assert.equal(multi.week.commitPages,2);
+tip='c'.repeat(40);result=await report('changes');assert.equal(result.compare.files[0].added,2);
+assert(result.compare.url.includes('...'+tip));
+assert(!('patch' in result.compare.files[0])&&!('path' in result.compare.files[0]));
+assert.equal(result.daily.log[0].at,'2026-12-15');
+assert.equal(result.weekly.end,'2026-12-14');
+assert.equal(result.daily.checkedAt,'2026-12-15');
+assert.equal(result.daily.attempt,'2026-12-15');
+assert.equal(typeof result.daily.late,'boolean');
+assert(!JSON.stringify(result).includes(privateSample));
+const multi=await report('week');assert(!JSON.stringify(multi).includes(privateSample));assert(multi.week.complete);assert.equal(multi.week.commits.length,103);assert.equal(multi.week.commitPages,2);
 overlap=true;const incomplete=await report('week');assert.equal(incomplete.coverage,'partial');assert.equal(incomplete.week.commits.length,102);
 console.log('Multiple pages and overlapping page detection passed.');
 truncated=true;assert.equal((await report('changes')).coverage,'partial');

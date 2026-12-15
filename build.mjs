@@ -4,6 +4,8 @@ import vm from 'node:vm';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 process.chdir(path.dirname(fileURLToPath(import.meta.url)));
+import {scanWorkspace,checkText} from './privacy.mjs';
+scanWorkspace();
 const read=f=>fs.readFileSync(f,'utf8');
 const json=f=>JSON.parse(read(f+'.json'));
 const manifest=json('data/manifest'),book=json('data/chapters'),terms=json('data/glossary'),
@@ -51,6 +53,7 @@ const html=read('PQZcash.html');
 const start=html.indexOf('<script>const DATA='),end=html.indexOf(';\n',start);
 assert(start>0&&end>start);
 const output=html.slice(0,start)+'<script>const DATA='+JSON.stringify(data).replaceAll('<','\\u003c')+html.slice(end);
+checkText(output);
 new vm.Script(output.split('<script>')[1].split('</script>')[0]);
 fs.mkdirSync('dist',{recursive:true});
 for(const file of ['data/manifest.json',...manifest.files]){
