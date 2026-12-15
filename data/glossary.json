@@ -1,0 +1,906 @@
+[
+  [
+    "PQ",
+    "抗量子安全",
+    "Post-Quantum Security",
+    "在攻击者拥有强大量子计算机的条件下，仍能维持指定的安全性质。书中分别考察交易证明、支出授权和旧资金恢复，三者需要各自的论证。",
+    "The book asks which guarantees would survive quantum attacks on proofs, spending credentials and recovery paths.",
+    [
+      0,
+      1,
+      33,
+      46
+    ]
+  ],
+  [
+    "DLP",
+    "离散对数问题",
+    "Discrete Logarithm Problem",
+    "给定一个群元素及其整数次幂，求出这个指数。若量子计算机能高效求解相关群上的问题，当前一些证明和签名赖以成立的假设就会失效。",
+    "Recovering a hidden exponent would undermine several assumptions used by existing Zcash proofs and signatures.",
+    [
+      1,
+      34,
+      42
+    ]
+  ],
+  [
+    "ECDLP",
+    "椭圆曲线离散对数问题",
+    "Elliptic Curve Discrete Logarithm Problem",
+    "已知曲线上的基点和它的倍点，求出相乘的整数。书中检查哪些证明步骤依赖这种困难性，以及哪些曲线运算在取消该假设后仍能使用。",
+    "The problem is to recover a scalar from a point and its multiple, an assumption the book separates from curve arithmetic itself.",
+    [
+      23,
+      37,
+      1
+    ]
+  ],
+  [
+    "ZK",
+    "零知识",
+    "Zero Knowledge",
+    "验证者能确认证明中的主张，同时学不到公开结论以外的秘密信息。书中特别核查证明器加入的随机掩码能否在整套协议中保护见证。",
+    "Zero knowledge limits what verification reveals about private inputs, including when several masked stages are combined.",
+    [
+      22,
+      8,
+      23
+    ]
+  ],
+  [
+    "Groth16",
+    "Groth16 证明系统",
+    "Groth16",
+    "Sapling 使用的简洁零知识证明系统，安全性依赖椭圆曲线配对等密码学结构。书中由此说明，升级签名后仍须处理伪造交易证明的风险。",
+    "Sapling uses pairing-based Groth16 proofs whose soundness also needs protection against quantum adversaries.",
+    [
+      1,
+      39
+    ]
+  ],
+  [
+    "Halo 2",
+    "Halo 2 证明系统",
+    "Halo 2",
+    "Orchard 使用的证明系统，其现有证明依赖 Pasta 曲线上的离散对数难题。Hinoki 原型沿用电路描述，另行编译约束并改用哈希承诺。",
+    "Hinoki can reuse Halo 2 circuit descriptions while changing how the constraints are represented and proved.",
+    [
+      1,
+      10,
+      11
+    ]
+  ],
+  [
+    "PCS",
+    "多项式承诺方案",
+    "Polynomial Commitment Scheme",
+    "先用短承诺固定一个多项式，之后可证明它在某点的取值。书中比较替换这套组件后，证明长度、生成时间和安全假设会怎样变化。",
+    "A PCS binds a prover to a polynomial and lets the prover justify selected evaluations later.",
+    [
+      2,
+      1,
+      3,
+      28
+    ]
+  ],
+  [
+    "IPA",
+    "内积论证",
+    "Inner Product Argument",
+    "用简短论证核对两个向量的内积。Ragu 以这种方式打开 Pedersen 承诺，书中用它作为评估格方案和哈希方案成本的对照。",
+    "Ragu uses an inner product argument to open its Pedersen commitments in the baseline design.",
+    [
+      1,
+      2,
+      3
+    ]
+  ],
+  [
+    "PCD",
+    "携带证明的数据",
+    "Proof-Carrying Data",
+    "每一步附带证明，同时核验前面步骤的结果。Zoodles 用它连接多步交易与票据历史，过渡期屏蔽协议则采用独立证明。",
+    "Each step certifies its own computation and prior results, allowing a final proof to cover a larger history.",
+    [
+      5,
+      56,
+      43,
+      35
+    ]
+  ],
+  [
+    "Ragu",
+    "Ragu 证明框架",
+    "Ragu",
+    "为 Tachyon 设计的多步证明框架。它把小电路的证明折叠进累加器，书中研究用格或哈希承诺替换原组件后，能否保留这种组织方式。",
+    "Ragu folds circuit steps for Tachyon and provides the reference architecture for the commitment comparison.",
+    [
+      1,
+      2,
+      4
+    ]
+  ],
+  [
+    "Accumulator",
+    "累加器",
+    "Accumulator",
+    "把多项待核验主张合并后的状态。在 Ragu 中，它含简短的公开实例和较大的见证，继续折叠时仍要拿到见证，因而传输成本较高。",
+    "A Ragu accumulator carries both a short public instance and a larger witness needed for further folds.",
+    [
+      1,
+      8,
+      6
+    ]
+  ],
+  [
+    "Folding",
+    "折叠",
+    "Folding",
+    "把多个待核验对象合成更少的对象，推迟开销高的最终检查。书中既讨论累加器折叠，也讨论 BEEP 对编码消息的折叠，两者处理的对象不同。",
+    "Folding reduces outstanding checks, but an accumulator fold and a BEEP message fold act on different objects.",
+    [
+      6,
+      1,
+      19
+    ]
+  ],
+  [
+    "Split accumulation",
+    "分离式累加",
+    "Split Accumulation",
+    "把累加状态分成公开实例和见证。持有见证的证明器能继续合并步骤，跨网络发送交易时则可以先生成一份更短的最终证明。",
+    "A prover keeps a witness for continued accumulation and can open the final commitment before transmitting a transaction.",
+    [
+      1,
+      8,
+      4
+    ]
+  ],
+  [
+    "Pareto frontier",
+    "帕累托前沿",
+    "Pareto Frontier",
+    "在给定评价规则下，没有其他配置能全面胜过的一组方案。原书同时考量证明大小、选定的成本指标、安全假设和性能数据的依据。",
+    "The frontier retains configurations that no eligible alternative beats under the selected costs and comparison rules.",
+    [
+      3,
+      2,
+      27
+    ]
+  ],
+  [
+    "Kishu",
+    "Kishu 格证明方案",
+    "Kishu",
+    "把 Ragu 的多步证明结构、按小整数表示见证的思路和 Akita 格承诺组合起来的候选方案。书中给出的成本来自模型，仍有安全命题待证明。",
+    "Kishu is a modelled lattice design that combines Ragu-style accumulation with small witness digits and Akita commitments.",
+    [
+      4,
+      5,
+      6,
+      9
+    ]
+  ],
+  [
+    "Akita",
+    "Akita 格承诺",
+    "Akita",
+    "基于 Module-SIS 假设的多项式承诺方案。它把小整数向量绑定到承诺上，并可折叠多份承诺，让 Kishu 将昂贵的打开操作留到最后。",
+    "Akita commits to small integers under a lattice assumption and can defer opening until after several folds.",
+    [
+      6,
+      2,
+      26,
+      32,
+      25
+    ]
+  ],
+  [
+    "Module-SIS",
+    "模格短整数解问题",
+    "Module Short Integer Solution Problem",
+    "给定公开矩阵，寻找一个足够短且非零的向量，使矩阵乘上它得到零。Akita 的绑定性依赖这一问题在指定参数下足够困难。",
+    "Akita relies on the difficulty of finding a short nonzero vector in the kernel of a public module matrix.",
+    [
+      8,
+      6,
+      30
+    ]
+  ],
+  [
+    "Arithmetization",
+    "算术化",
+    "Arithmetization",
+    "把要证明的计算改写为一组可检查的代数约束。相同的转账逻辑可以用不同的数值表示和约束表达，证明器的开销也会随之改变。",
+    "Arithmetization translates a computation into algebraic checks whose representation affects proving cost.",
+    [
+      28,
+      5,
+      11
+    ]
+  ],
+  [
+    "Witness",
+    "见证",
+    "Witness",
+    "证明器用来满足电路约束的辅助数据，例如秘密输入、路径和中间值。Hinoki 将许多值存进同一串比特，再按位置和宽度读取。",
+    "A witness supplies values that satisfy the circuit, such as the bits Hinoki decodes into typed slots.",
+    [
+      11,
+      14,
+      37
+    ]
+  ],
+  [
+    "Tribit",
+    "三比特数位",
+    "Tribit",
+    "用三位二进制表示的数位，一共可取八种值。Kishu 用这种数位组合整数，同时对只需单个比特的逻辑采用更窄的表示。",
+    "Kishu groups bits into three-bit digits for integer words while retaining individual bits for Boolean logic.",
+    [
+      4,
+      7,
+      6
+    ]
+  ],
+  [
+    "Range check",
+    "范围检查",
+    "Range Check",
+    "证明一个数确实落在允许的取值范围内。Kishu 用它检查承诺中的每个数位，避免任意域元素被当作一位或三位二进制数。",
+    "A range check makes sure a committed digit actually belongs to the small alphabet assumed by the circuit.",
+    [
+      6,
+      9,
+      7
+    ]
+  ],
+  [
+    "BitZ",
+    "BitZ 哈希承诺",
+    "BitZ",
+    "将见证拆为比特并以哈希方式承诺，再借助整数关系连接不同代数结构上的求值。Hinoki 采用其承诺和归约思路，Kishu 借鉴了数位表示。",
+    "BitZ links bit commitments to evaluations over different rings through integer relations.",
+    [
+      6,
+      13,
+      10,
+      4
+    ]
+  ],
+  [
+    "Hinoki",
+    "Hinoki 哈希证明原型",
+    "Hinoki",
+    "面向 Halo 2 电路的实验性证明后端，使用 BitZ 和 BEEP 生成单份证明。书中既有特定电路实测，也有其他电路的估算，协议选型仍需另查。",
+    "Hinoki is a measured hash-based prototype for Halo 2 circuits, with estimates for circuits beyond its benchmarks.",
+    [
+      10,
+      12,
+      13,
+      35,
+      21
+    ]
+  ],
+  [
+    "BEEP",
+    "BEEP 打开协议",
+    "Better Elimination of Pretenders",
+    "Hinoki 借它核对打包见证的求值是否符合最初的承诺。证明器逐轮折叠消息，验证者抽查编码的行，最后直接检查缩短后的结果。",
+    "BEEP ties the packed evaluation to its commitment through folding, sampled codeword rows and a small final check.",
+    [
+      19,
+      13,
+      20
+    ]
+  ],
+  [
+    "Tanuki",
+    "Tanuki 哈希证明变体",
+    "Tanuki",
+    "保留 Hinoki 的承诺和打开方式，改用较小的检查域处理更多约束。书中把纸面方案估算与依据早期描述开发的实验变体分别列出。",
+    "Tanuki changes Hinoki’s checking field, and the book distinguishes its projected cost from measurements of an earlier variant.",
+    [
+      24,
+      10,
+      3
+    ]
+  ],
+  [
+    "Sum-check",
+    "求和检查",
+    "Sum-Check Protocol",
+    "把一个多项式在许多输入点上的求和主张，逐轮化为在随机点上的求值检查。Hinoki 用它核对电路乘法约束与见证比特的加权和。",
+    "Sum-check reduces a large claimed sum to evaluations at random points in Hinoki’s circuit checks.",
+    [
+      16,
+      13,
+      18
+    ]
+  ],
+  [
+    "GKR",
+    "分层电路验证协议",
+    "Goldwasser–Kalai–Rothblum Protocol",
+    "逐层检查电路计算的协议。Hinoki 借它把对多棵乘积树根部的核验推向叶子，最终转换成对见证和掩码比特的加权和检查。",
+    "Hinoki uses GKR to trace product checks through circuit layers down to weighted bit claims.",
+    [
+      17,
+      13,
+      18
+    ]
+  ],
+  [
+    "Fingerprint",
+    "素数指纹",
+    "Prime Fingerprint",
+    "将有界整数等式投影到随机选择的素数模数下核验。Hinoki 的证明器先固定相关数据，再抽取素数，降低错误等式恰好通过所有检查的机会。",
+    "A prime fingerprint checks a fixed integer relation modulo randomly sampled primes instead of comparing every digit directly.",
+    [
+      17,
+      23,
+      4
+    ]
+  ],
+  [
+    "Checking field",
+    "检查域",
+    "Checking Field",
+    "验证多项式恒等式时实际运算的有限域。它可以和编写电路所用的环不同，Tanuki 与 Hinoki 的一个关键区别就在于如何选择检查域。",
+    "A checking field is where the proof tests polynomial identities, and it can differ from the circuit’s native arithmetic.",
+    [
+      28,
+      24,
+      13
+    ]
+  ],
+  [
+    "Ring switching",
+    "环切换",
+    "Ring Switching",
+    "把逐比特的求值主张转换成针对打包数据的主张。Hinoki 用它衔接二元域里的检查和后续 BEEP 打开，使两者能核对同一份见证。",
+    "Ring switching translates a check on individual bits into a claim that can be authenticated against packed words.",
+    [
+      18,
+      15,
+      19
+    ]
+  ],
+  [
+    "Fiat–Shamir",
+    "菲亚特–沙米尔变换",
+    "Fiat–Shamir Transform",
+    "把交互证明中由验证者发出的挑战改为从公开输入和此前消息的哈希导出。书中考察这种做法在量子查询和递归验证下还需哪些安全论证。",
+    "Fiat–Shamir derives challenges from the proof transcript, with extra security questions under quantum queries and recursion.",
+    [
+      13,
+      56,
+      8
+    ]
+  ],
+  [
+    "ROM",
+    "随机预言机模型",
+    "Random Oracle Model",
+    "把哈希函数理想化为一个随机函数，同样的查询总得到同样的回复。书中部分健全性分析采用经典查询模型，结论的适用范围受此限制。",
+    "This idealized model treats a hash as a consistent random function that classical adversaries query on specific inputs.",
+    [
+      31,
+      56,
+      23
+    ]
+  ],
+  [
+    "QROM",
+    "量子随机预言机模型",
+    "Quantum Random Oracle Model",
+    "允许量子对手对理想哈希函数发起叠加态查询。书中检查原有安全证明依赖哪些经典查询技巧，以及在量子环境下还需要补充哪些论证。",
+    "QROM permits superposition queries to an ideal hash, so a classical argument may need a different proof or security bound.",
+    [
+      56,
+      31,
+      58
+    ]
+  ],
+  [
+    "Soundness",
+    "健全性",
+    "Soundness",
+    "限制虚假主张通过验证的可能性。对隐藏交易金额的屏蔽资金池来说，若攻击者可以让无效的余额关系通过验证，异常增发就更难被发现。",
+    "Soundness limits acceptance of false claims, an essential safeguard when balances are hidden from observers.",
+    [
+      56,
+      1,
+      31
+    ]
+  ],
+  [
+    "Knowledge soundness",
+    "知识健全性",
+    "Knowledge Soundness",
+    "要求在规定的安全模型下，从能让验证者接受的证明器中提取满足主张的见证，或界定提取失败的风险。书中把这项性质列为多套方案的证明目标。",
+    "Knowledge soundness connects a successful prover to an extractable witness under stated assumptions and error bounds.",
+    [
+      58,
+      32,
+      9
+    ]
+  ],
+  [
+    "Security floor",
+    "安全下限",
+    "Lattice Security Floor",
+    "格方案比较时设定的最低目标强度。书中按量子核心最短向量问题的成本模型标出三个档位，它们与哈希方案的健全性位数采用不同口径。",
+    "The study sets lattice targets using quantum core-SVP estimates and evaluates hash-based soundness under a different model.",
+    [
+      30,
+      29,
+      31
+    ]
+  ],
+  [
+    "Grinding",
+    "挑战筛选",
+    "Proof-of-Work Grinding",
+    "证明器投入额外计算，搜索符合要求的哈希结果。在书中的查询模型下，这部分工作能分担目标健全性所需的成本，从而减少抽查次数。",
+    "Grinding trades additional prover computation for fewer queries at a given modelled soundness target.",
+    [
+      31,
+      20,
+      23
+    ]
+  ],
+  [
+    "Merkle tree",
+    "默克尔树",
+    "Merkle Tree",
+    "逐层合并哈希，用一个根值代表整批数据，持有路径即可核验某片叶子是否在树中。书中讨论了重算旧树和用排序树证明某值不存在。",
+    "A Merkle tree authenticates entries against one root, and its sorted form can also support exclusion checks.",
+    [
+      36,
+      45,
+      15
+    ]
+  ],
+  [
+    "DAG",
+    "有向无环图",
+    "Directed Acyclic Graph",
+    "用单向连线表示依赖，沿线前进不会绕回原点。Kishu 和 Zoodles 把多步证明组织成这种结构，允许不同分支先并行计算再合并。",
+    "A directed acyclic graph lets several proof branches feed later steps without circular dependencies.",
+    [
+      5,
+      43,
+      56
+    ]
+  ],
+  [
+    "Interim PQ Protocol",
+    "过渡期抗量子协议",
+    "Interim Post-Quantum Protocol",
+    "研究中计划优先推进的过渡方案。透明部分处理抗量子签名，屏蔽部分保留 Ironwood 池，为来自不同资金池的票据设计各自的支出证明。",
+    "This proposed first stage combines post-quantum transparent signatures with separate circuits for shielded funds entering or moving within Ironwood.",
+    [
+      33,
+      34,
+      35
+    ]
+  ],
+  [
+    "ZIP 2005",
+    "Ironwood 量子恢复提案",
+    "Zcash Improvement Proposal 2005",
+    "为 Ironwood 票据预留抗量子恢复所需的密钥和约束。书中区分票据创建时具备的条件与后续升级才会引入的恢复证明。",
+    "ZIP 2005 prepares Ironwood notes for recovery, while a later upgrade would supply the spending statement.",
+    [
+      53,
+      37,
+      46
+    ]
+  ],
+  [
+    "Note",
+    "屏蔽票据",
+    "Shielded Note",
+    "屏蔽资金池中记录资产金额和收款条件的数据单元。支出时，证明器需要把持有的票据与链上的承诺及支出权限联系起来。",
+    "A note represents shielded value and recipient information that a spend proof must tie to an on-chain commitment.",
+    [
+      37,
+      42,
+      46
+    ]
+  ],
+  [
+    "Note commitment",
+    "票据承诺",
+    "Note Commitment",
+    "对票据内容生成可公开记录的密码学承诺，隐藏具体金额等信息。旧池恢复设计要重新检查，在离散对数可解时哪些信息仍被可靠绑定。",
+    "A note commitment hides note data while binding it for later checks, a property the recovery drafts revisit for each pool.",
+    [
+      36,
+      38,
+      39,
+      44
+    ]
+  ],
+  [
+    "Nullifier",
+    "作废标识",
+    "Nullifier",
+    "从票据和相关密钥派生的标识，用于发现重复支出。书中还检查两张不同的有效票据能否产生相同标识，因为冲突可能阻止合法持有人使用资金。",
+    "A nullifier detects repeat spending, and collisions between valid notes could also block legitimate spending.",
+    [
+      41,
+      42,
+      44
+    ]
+  ],
+  [
+    "Ironwood",
+    "Ironwood 屏蔽资金池",
+    "Ironwood Shielded Pool",
+    "过渡期方案保留的屏蔽资金池，既支持池内转账，也作为旧池票据恢复的目标。模型需为持续加入的新票据预留承诺树空间。",
+    "The interim design keeps Ironwood as both a destination for recovered notes and a pool for ongoing private transfers.",
+    [
+      35,
+      37,
+      53
+    ]
+  ],
+  [
+    "IronwoodJoinSplit",
+    "Ironwood 池内转账电路",
+    "IronwoodJoinSplit",
+    "描述同一 Ironwood 池内两张输入票据和两张输出票据之间的转账，公开一个净流出值。它也是 Hinoki 原型的主要测量对象。",
+    "This two-input, two-output Ironwood statement exposes net outflow and serves as a benchmark for Hinoki.",
+    [
+      37,
+      35,
+      12
+    ]
+  ],
+  [
+    "OrchardToIronwood",
+    "Orchard 票据恢复电路",
+    "OrchardToIronwood",
+    "把 Orchard 票据恢复到 Ironwood 的草案。电路会解密票据密文来核对输入，并假设旧池仍能创建票据时无人能破解相关离散对数。",
+    "The Orchard recovery draft checks ciphertext in the circuit and relies on discrete logs having remained hard while notes could be created.",
+    [
+      38,
+      35,
+      42
+    ]
+  ],
+  [
+    "SaplingToIronwood",
+    "Sapling 票据恢复电路",
+    "SaplingToIronwood",
+    "把 Sapling 的旧票据转入 Ironwood 的草案。原有 Pedersen 承诺在目标威胁下无法独自确定票据内容，电路因此还需核对链上密文。",
+    "The Sapling draft decrypts the recorded ciphertext because the old commitment alone cannot bind the note against the assumed adversary.",
+    [
+      39,
+      35,
+      42
+    ]
+  ],
+  [
+    "SproutToIronwood",
+    "Sprout 票据恢复电路",
+    "SproutToIronwood",
+    "把 Sprout 票据转入 Ironwood 的草案。旧池的密钥、承诺和作废标识基于 SHA-256，输入检查与依赖曲线承诺的旧池有所不同。",
+    "Sprout recovery can reuse hash-based checks for its legacy inputs while producing Ironwood outputs.",
+    [
+      40,
+      35,
+      42
+    ]
+  ],
+  [
+    "ρ",
+    "票据唯一性参数",
+    "Rho",
+    "帮助避免不同票据产生相同作废标识的参数。Ironwood 池内转账可直接使用输入的作废标识，跨池恢复则需额外纳入来源池信息。",
+    "Rho helps keep nullifiers distinct, and the cross-pool design accounts for the source pool when deriving it.",
+    [
+      41,
+      37,
+      42
+    ]
+  ],
+  [
+    "Zoodles",
+    "Zoodles 屏蔽协议",
+    "Zoodles",
+    "从 Tachyon 设计延伸出的抗量子屏蔽协议候选，需要高效处理图状的多步证明。原书对部分成本采用 Kishu 建模，协议也能考虑其他满足要求的证明系统。",
+    "Zoodles explores a separate shielded pool using graph-based proofs, with Kishu as one possible proof system.",
+    [
+      43,
+      45,
+      46,
+      56
+    ]
+  ],
+  [
+    "Tachyon",
+    "Tachyon 协议设计",
+    "Tachyon",
+    "Zoodles 借鉴的屏蔽协议架构，涉及多步交易和后台票据历史。书中将抵抗量子窃密与抵抗量子伪造分开讨论，并说明原始版本的部署计划已有变化。",
+    "Tachyon supplies an architectural starting point for Zoodles and illustrates why privacy and forgery resistance must be assessed separately.",
+    [
+      54,
+      43,
+      1
+    ]
+  ],
+  [
+    "BLAKE3",
+    "BLAKE3 哈希函数",
+    "BLAKE3",
+    "将输入压缩为摘要的哈希函数。Zoodles 草案在部分安全档位用它派生密钥、票据承诺和作废标识，更高目标下则另行评估更长摘要。",
+    "Zoodles models BLAKE3 for key derivation and note data at selected targets, switching hash choices at its higher target.",
+    [
+      44,
+      47,
+      15
+    ]
+  ],
+  [
+    "Epoch",
+    "周期",
+    "Epoch",
+    "把连续区块划分成的一段时间。Zoodles 按周期组织公开数据，钱包逐期更新票据历史，核验该票据在相应时段内还没有被花费。",
+    "Zoodles groups blocks into epochs so a wallet can advance its evidence of unspentness one interval at a time.",
+    [
+      43,
+      45,
+      44
+    ]
+  ],
+  [
+    "Tachygram",
+    "周期集合中的公开记录",
+    "Tachygram",
+    "Tachyon 和 Zoodles 用来汇集交易公开信息的记录，例如输出承诺和周期作废标识。钱包通过查询这些记录证明票据出现过且尚未被花费。",
+    "Tachygrams include public commitments and epoch nullifiers that wallets check for membership or absence.",
+    [
+      45,
+      43
+    ]
+  ],
+  [
+    "Lineage",
+    "票据历史证明",
+    "Note Lineage",
+    "钱包在后台维护的证明，说明一张票据在创建时确实出现过，并且后来没有被花费。Zoodles 把这部分核验从单次交易中分离出来。",
+    "A wallet maintains lineage in the background to attest to a note’s creation and continued unspentness.",
+    [
+      43,
+      45,
+      56
+    ]
+  ],
+  [
+    "Spend authorization",
+    "支出授权",
+    "Spend Authorization",
+    "把支出权限与一笔具体交易绑定的过程。Zoodles 考虑证明知道秘密原像，或在证明外签名再由主机在证明内验签，两条路径对设备要求不同。",
+    "Zoodles studies both direct proof of a secret preimage and a separate signature verified inside the transaction proof.",
+    [
+      46,
+      47,
+      48,
+      55
+    ]
+  ],
+  [
+    "Hash preimage",
+    "哈希原像",
+    "Hash Preimage",
+    "经过哈希得到指定结果的输入。授权方可证明自己知道对应秘密，同时需要把证明绑定到本笔交易的摘要，避免相同授权被用到其他交易。",
+    "A preimage is an input matching a given hash, and authorization must bind knowledge of it to the intended transaction.",
+    [
+      47,
+      46,
+      53
+    ]
+  ],
+  [
+    "qsk",
+    "量子支出密钥",
+    "Quantum Spending Key",
+    "从支出密钥派生的秘密值，用于证明持有人具备量子恢复权限。Ironwood 的设计让查看密钥无法给出它，硬件钱包路径则把它保留在设备内。",
+    "Ironwood derives qsk from spending material and keeps it outside viewing keys so a scanning host cannot acquire that recovery secret.",
+    [
+      53,
+      47,
+      55
+    ]
+  ],
+  [
+    "qk",
+    "量子密钥",
+    "Quantum Key",
+    "由 qsk 经过指定哈希派生的值。票据密钥绑定 qk，使验证者能够检查持有人对秘密原像的授权证明，同时不必获取支出秘密本身。",
+    "The hash of qsk binds a note to a recovery credential without disclosing the secret used to authorize spending.",
+    [
+      47,
+      53,
+      46
+    ]
+  ],
+  [
+    "SoK",
+    "知识签名",
+    "Signature of Knowledge",
+    "把知道某个秘密的证明与特定消息绑定。书中的恢复设计要求授权者对交易摘要证明知道 qsk，安全论证还需考虑已见过其他签名的对手。",
+    "A signature of knowledge links the signer’s secret witness to a chosen message, such as the recovery transaction digest.",
+    [
+      47,
+      53,
+      55
+    ]
+  ],
+  [
+    "leanSPHINCS",
+    "精简型无状态哈希签名",
+    "leanSPHINCS",
+    "Zoodles 分析的哈希签名方案。设备可在证明外对交易摘要签名，主机将签名和公钥作为私有见证，在生成交易证明时完成验签。",
+    "A device can sign the transaction digest with leanSPHINCS while the host proves signature validity using private witness data.",
+    [
+      48,
+      46,
+      55
+    ]
+  ],
+  [
+    "FROST",
+    "门限施诺尔签名",
+    "Flexible Round-Optimized Schnorr Threshold",
+    "由达到门限的参与者共同生成签名。书中讨论的 Ironwood 恢复场景里，各设备共享同一 qsk，因此经典签名门限不能直接套用到量子恢复保证。",
+    "FROST coordinates threshold signing, but the recovery scenario also uses a shared qsk with a different security threshold.",
+    [
+      53,
+      55
+    ]
+  ],
+  [
+    "CAPSS",
+    "适配证明电路的签名框架",
+    "CAPSS",
+    "一种针对证明电路中验签成本设计的抗量子签名框架。书中把它作为第三条授权路径分析，在所讨论的 Zoodles 方案中未采用。",
+    "CAPSS targets efficient verification inside a proof circuit and is examined as an alternative outside the two chosen Zoodles paths.",
+    [
+      49,
+      46
+    ]
+  ],
+  [
+    "Bonsai",
+    "Bonsai 哈希签名方案",
+    "Bonsai",
+    "面向 Zcash 透明输出提出的实验性无状态哈希签名。书中还估算了将其验签放入屏蔽交易证明的成本，两种应用场景需要分开看。",
+    "Bonsai targets transparent spending, while a separate chapter estimates the cost of checking its signatures inside a shielded proof.",
+    [
+      50,
+      34,
+      46
+    ]
+  ],
+  [
+    "BLINCS",
+    "BLINCS 哈希签名方案",
+    "BLINCS",
+    "使用带密钥的 BLAKE3 函数的实验性签名方案，属于 SPHINCS+ 系列。书中评估了它的链式计算对证明电路中验签成本的影响。",
+    "BLINCS uses keyed BLAKE3 in a SPHINCS+ design whose verification chains affect the circuit cost examined in the book.",
+    [
+      51,
+      46
+    ]
+  ],
+  [
+    "SLH-DSA",
+    "无状态哈希数字签名算法",
+    "Stateless Hash-Based Digital Signature Algorithm",
+    "由 SPHINCS+ 标准化而来的数字签名算法。书中用 NIST 第三级参数估算把高安全目标的验签放入证明的成本，仅作对比示例。",
+    "The book uses a category-three SLH-DSA parameter set to illustrate the cost of verifying a standardized hash-based signature inside a proof.",
+    [
+      52,
+      46
+    ]
+  ],
+  [
+    "Hardware wallet",
+    "硬件钱包",
+    "Hardware Wallet",
+    "在隔离设备上保管密钥并确认交易的签名设备。书中比较设备自己生成局部证明与设备签名、主机证明两种分工，关注内存和传输量的差异。",
+    "The hardware-wallet study compares local proof generation with signing on the device and leaving the proving work to a host.",
+    [
+      55,
+      46,
+      53
+    ]
+  ],
+  [
+    "Quantum recoverability",
+    "量子可恢复性",
+    "Quantum Recoverability",
+    "即使离散对数已可高效求解，持有人仍能依靠其他安全假设支出或迁移票据。这要求密钥、票据绑定、链上历史和交易授权同时满足相应条件。",
+    "A note is quantum-recoverable when its owner can still spend or migrate it securely after discrete-log assumptions fail.",
+    [
+      46,
+      53,
+      54
+    ]
+  ],
+  [
+    "Recursion",
+    "递归证明",
+    "Recursive Proofs",
+    "在新证明的计算中核验先前的证明，使最终证明覆盖更长的历史。书中将单次证明的健全性与递归很多步后仍能维持的安全保证分别分析。",
+    "Recursive proofs verify earlier proofs inside later computations, requiring security arguments that extend beyond a single verification.",
+    [
+      56,
+      43,
+      5
+    ]
+  ],
+  [
+    "Lean 4",
+    "Lean 4 定理证明工具",
+    "Lean 4",
+    "可用来精确定义数学对象、陈述定理并由机器检查证明的工具。书中计划用它连接 Hinoki 验证器、恢复电路和账本性质的证明。",
+    "The proposed Lean 4 work would connect machine-checked claims about the verifier, recovery circuits and ledger.",
+    [
+      57,
+      58
+    ]
+  ],
+  [
+    "Formal verification",
+    "形式化验证",
+    "Formal Verification",
+    "把待验证的性质、假设和模型写成精确命题，再让机器检查证明。书中要求区分方案本身与实现代码，列出的工作计划也要与已完成的证明分开。",
+    "Formal verification checks precise claims against a model, with separate coverage for a design and its implementation.",
+    [
+      57,
+      58
+    ]
+  ],
+  [
+    "Multi-pool Balance Integrity",
+    "跨池余额完整性",
+    "Multi-pool Balance Integrity",
+    "关注资金在多个池之间流动时，账本能否防止凭空增发或重复取出价值。形式化计划需要明确覆盖哪些历史阶段，以及哪些旧池风险仍未解决。",
+    "This ledger goal concerns conservation of value across pools, with explicit limits on the historical activity covered by the proof plan.",
+    [
+      58,
+      42,
+      56
+    ]
+  ],
+  [
+    "Spend Authority",
+    "支出权限",
+    "Spend Authority",
+    "要求只有掌握对应支出密钥的持有人才能使用票据。书中把这一账本安全目标与具体的授权机制分开，计划结合恢复电路和证明系统论证。",
+    "Spend authority is the ledger property that only a holder of the corresponding spending key can spend a note.",
+    [
+      42,
+      58,
+      46
+    ]
+  ],
+  [
+    "Spendability",
+    "可支出性",
+    "Spendability",
+    "合法收款人能够使用自己持有的有效票据。原书考察作废标识冲突造成的阻碍，并明确指出分析这些情形仍不能覆盖所有可能的障碍。",
+    "Spendability requires recipients to be able to use valid notes, and the draft only covers particular ways nullifier conflicts could interfere.",
+    [
+      42,
+      58,
+      41
+    ]
+  ]
+]
