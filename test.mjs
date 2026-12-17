@@ -29,6 +29,30 @@ for(let p of B){
  assert(p.quote.split(/\s+/).length<=25,p.zh);
  for(let l of ['en','bi','zh']){mode=l;let r=reader(p.id);assert(!r.includes("undefined"),p.zh);if(l!=='zh')assert(r.includes(esc(p.quote)));if(l!=='en')assert(r.includes(esc(p.translation)))}
 }
+const archive=archivePage();
+for(const p of B){
+ const relevant=chapterUpdates.filter(u=>u.chapters.includes(p.id));
+ for(mode of ['bi','en','zh']){
+  const pageHTML=reader(p.id);
+  assert.equal(pageHTML.includes('class="chapterNews"'),relevant.length>0);
+  for(const u of relevant){
+   assert.equal(pageHTML.includes(esc(u.zh)),mode!=='en');
+   assert.equal(pageHTML.includes(esc(u.en)),mode!=='zh');
+   assert(pageHTML.includes('href="#history/reports/'+u.report+'"'));
+   assert(pageHTML.includes(updateLabels[u.status][+(mode==='en')]));
+   for(const n of u.prs)assert(pageHTML.includes(git+'pull/'+n+'"'));
+   const card=archive.split('id="record-'+u.report+'"')[1].split('</article>')[0];
+   assert(card.includes('href="#read/'+p.id+'"'));
+  }
+ }
+}
+mode='bi';
+for(const u of chapterUpdates){
+ search('#'+u.prs[0]);
+ assert($('#results').innerHTML.includes('href="#history/reports/'+u.report+'"'));
+}
+assert(about().includes(bookDate)&&home().includes(reportList[0].date));
+console.log('Chapter updates, evidence, language modes, search and report backlinks passed.');
 for(let [i,t] of T.entries()){
  term(i);assert(modal.innerHTML.includes(esc(t[0])));
  assert(pathTo(i,22).length>0);arg=t[0];opt=undefined;last=undefined;graphPage();renderMap();assert(!$('#mapinner').innerHTML.includes('NaN'),t[0])

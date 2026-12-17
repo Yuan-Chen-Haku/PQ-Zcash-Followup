@@ -57,3 +57,13 @@ The reader shows upstream activity, the last complete check and the published gu
 Before uploading any files, run `node privacy.mjs` and inspect the complete diff, proposal and commit identities. In a fresh Git clone, run `npm run privacy:install` to install local pre-commit, commit-msg and pre-push checks. Existing hooks are never overwritten. Configure a GitHub noreply address or a neutral project identity locally. Set PQZ_PRIVATE_MARKERS locally to additional terms, one per line. Do not commit that list.
 
 Run `node privacy.mjs --range origin/main` to inspect all outgoing snapshots and author and committer emails, including intermediate commits. Re-clone after a history rewrite. Local hooks do not cover web edits or other clones. The build check is a second line of defense. Always review public text, links, generated output and deployment comments separately.
+
+## 章节研究动态 · Chapter updates
+
+读者可以在章节摘要下查看双语研究动态，按日期核对当时的提议状态，再进入报告或上游 PR。报告中的「相关章节」可返回导读。搜索框支持报告内容与 PR 编号。原书基线和报告日期分别展示。
+
+更新时检查全部章节、术语、图谱关系、对比表、历史判断和概括文案，追踪直接及间接影响。每周结合近期变化重新核对原始依据。构建测试只验证结构和行为，内容判断需要独立复核。
+
+在 data/manifest.json 的 chapterUpdates 数组中维护当前注释。report 指向归档报告，chapters 是稳定的章节 ID 数组，prs 是报告 references 中有依据的上游 PR 编号数组。status 取 open、merged 或 closed，表示报告发布时的状态。zh 和 en 分别存放中英文解释。同一报告、章节和 PR 的组合只能出现一次。后续进展取代旧说明时，更新或移除当前注释，保留历史报告。未合并的研究动态不推进原书版本。
+
+Run `node build.mjs --sync`, `node build.mjs` and `node test.mjs` after editing. Verify the chapter in all three reading modes and follow its links to the report, cited proposal and back to the chapter.
