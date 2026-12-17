@@ -59,5 +59,84 @@
     "history/reports/2026-12-15-baseline.json",
     "history/reports/2026-12-16-lean.json",
     "history/reports/2026-12-17-recovery.json"
+  ],
+  "chapterUpdates": [
+    {
+      "report": "2026-12-17-recovery",
+      "chapters": [
+        57,
+        58
+      ],
+      "prs": [
+        67
+      ],
+      "status": "open",
+      "zh": "草案记录了 Rust 验证器接受的一份恢复证明和拒绝的两份变体。Lean 回放仍依赖记录中的哈希结果，完整的 Lean 验证器尚未完成。",
+      "en": "The draft records one recovery proof accepted by the Rust verifier and two rejected variants. Lean replay still relies on recorded hash outputs. A complete Lean verifier remains unfinished."
+    },
+    {
+      "report": "2026-12-17-recovery",
+      "chapters": [
+        21
+      ],
+      "prs": [
+        67
+      ],
+      "status": "open",
+      "zh": "三份 IronwoodRecovery 样本各为 61,806 字节，用来核对验证器接受或拒绝的结果。这组样本没有重新测量本节的证明耗时或峰值内存。",
+      "en": "The three IronwoodRecovery samples are 61,806 bytes each. They document verifier decisions and provide no new measurements of proving time or peak memory."
+    },
+    {
+      "report": "2026-12-17-recovery",
+      "chapters": [
+        2,
+        3
+      ],
+      "prs": [
+        66
+      ],
+      "status": "open",
+      "zh": "提议把 PCS 比较条件的数量从三项改为四项。现有模型已将数据依据的可靠程度单独计入，修正文案不会改变配置排名。",
+      "en": "The proposal corrects the count of PCS comparison criteria from three to four. The model already treats evidence quality separately, so this wording change leaves rankings intact."
+    },
+    {
+      "report": "2026-12-16-lean",
+      "chapters": [
+        41,
+        42
+      ],
+      "prs": [
+        60
+      ],
+      "status": "open",
+      "zh": "审阅者指出，关于 ρ 唯一性的一个命题假定哈希碰撞不存在。即使能从重复的 ρ 推导出碰撞，仍需说明在给定模型中出现这种情况的可能性。",
+      "en": "Reviewers flagged a uniqueness claim that assumes hash collisions never occur. Deriving a collision from repeated ρ values still leaves the probability of that event to be bounded under explicit assumptions."
+    },
+    {
+      "report": "2026-12-16-lean",
+      "chapters": [
+        57,
+        58
+      ],
+      "prs": [
+        63,
+        64
+      ],
+      "status": "open",
+      "zh": "提议固定 Lean 版本并检查证明依赖的公理。分支也列出了有限域和 Merkle 树等基础组件，尚不能据此认定整个恢复电路已经通过验证。",
+      "en": "The proposals pin the Lean version and check the axioms used by proofs. Coverage of components such as finite fields and Merkle trees leaves the full recovery circuit to be verified."
+    },
+    {
+      "report": "2026-12-16-lean",
+      "chapters": [
+        23
+      ],
+      "prs": [
+        64
+      ],
+      "status": "open",
+      "zh": "分支将连接两个电路的随机权重单独建模，列出五个独立的随机预言机。这项建模工作没有给出新的端到端安全界限。",
+      "en": "The draft models the random weights linking the two circuits separately, bringing the model to five independent random oracles. It gives no new end-to-end security bound."
+    }
   ]
 }
