@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "editorialDate": "2026-12-15",
+  "editorialDate": "2026-12-17",
   "source": "zcash/pqzcash",
   "branch": "main",
   "book": "https://zcash.github.io/pqzcash/",
@@ -43,6 +43,8 @@
     }
   ],
   "reports": [
+    "2026-12-17-recovery",
+    "2026-12-16-lean",
     "2026-12-15-baseline"
   ],
   "coverage": "Selected editorial milestones only. Live inspection is independent.",
@@ -54,6 +56,8 @@
     "data/claims.json",
     "history/text-changes.json",
     "history/claim-changes.json",
-    "history/reports/2026-12-15-baseline.json"
+    "history/reports/2026-12-15-baseline.json",
+    "history/reports/2026-12-16-lean.json",
+    "history/reports/2026-12-17-recovery.json"
   ]
 }
