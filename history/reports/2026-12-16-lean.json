@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-16-lean",
+  "date": "2026-12-16",
+  "kind": "daily",
+  "title": "未合并动向 · ρ 的唯一性与 Hinoki 验证边界",
+  "en": "Open proposals · What the Lean statements about ρ and Hinoki cover",
+  "from": "a4ed7e0904c89dab2f6b2e6542bf03669f4400f1",
+  "to": "a4ed7e0904c89dab2f6b2e6542bf03669f4400f1",
+  "summary": "第 5 章仍写着 “No proof is written yet.”（尚未写出证明。）以下三项来自未合并分支，关联问题 lean 和导读章节 ID 42、57、58。原书与判断时间线均未变更。",
+  "fact": "① #60 中，Tal Derei 指出 rho_nodup 假设哈希碰撞不存在。Daira-Emma Hopwood 在审阅中赞同删除这一表述。分支 6035b3d 仍保留它，也包含从不同来源的相同 ρ 提取碰撞的 collisionOfRhoEq。② Tal Derei 的 #63 提议固定 Lean 4.35.0 并检查形式化证明依赖的公理，复用 Ironwood 规范仍待完成。③ 在 #63 基础上，#64 把有限域、多项式、Fiat–Shamir transcript 和 Merkle 树列为分支已覆盖的基础项，并为连接两个电路的随机权重单列第五个 random oracle。",
+  "interpretation": "碰撞存在与能否高效找到碰撞是两个问题。若前提不可能成立，定理就不能为恢复输出的唯一性提供有效保证。能从重复的 ρ 构造碰撞，也还需要在具体模型中界定攻击者成功的概率。Hinoki 的基础组件同样不足以证明完整验证器、恢复电路或钱包实现安全。",
+  "question": "后续修订是否会移除空洞前提并明确计算假设？如何用 Rust 与 Lean 对同一组有效和无效证明的处理结果核对实现？",
+  "items": [],
+  "references": [
+    "https://zcash.github.io/pqzcash/formal-verification.html",
+    "https://zcash.github.io/pqzcash/formal-verification/verification-plan.html",
+    "https://github.com/zcash/pqzcash/pull/60#pullrequestreview-6345554139",
+    "https://github.com/zcash/pqzcash/pull/60#discussion_r4933946961",
+    "https://github.com/zcash/pqzcash/blob/6035b3d38af1c35fea470d453bb1d7181b0a1233/PQZcash/ToIronwood/RhoUniqueness.lean",
+    "https://github.com/zcash/pqzcash/pull/63",
+    "https://github.com/zcash/pqzcash/blob/891e910aad5229da766b3b5f085e8433e3d3255f/book/src/formal-verification/verification-plan.md",
+    "https://github.com/zcash/pqzcash/pull/64",
+    "https://github.com/zcash/pqzcash/blob/83406edf8ba04e6e08b784c648baa3cf30779136/book/src/formal-verification/verification-plan.md"
+  ]
+}

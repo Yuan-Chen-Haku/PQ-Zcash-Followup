@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-17-recovery",
+  "date": "2026-12-17",
+  "kind": "daily",
+  "title": "未合并提议 · 三份恢复样本能说明什么？",
+  "en": "Open proposals · What three recovery captures can establish",
+  "from": "a4ed7e0904c89dab2f6b2e6542bf03669f4400f1",
+  "to": "a4ed7e0904c89dab2f6b2e6542bf03669f4400f1",
+  "summary": "Hinoki 的一份草案记录了 Rust 验证器接受或拒绝恢复证明的三个例子。另一份提议纠正了 PCS 比较条件的计数。下文区分分支实验和原书结论，涉及 lean（第 3.2.7、5、5.1 节）与 quality（第 1.1、1.2 节）。",
+  "fact": "① Tal Derei 在 #67 中给出三份 IronwoodRecovery 记录。每份 proof 都是 61,806 字节。相对接受样本，两个拒绝样本分别只翻转 nonce 或末尾 salt 的一位。草案注明 “There is no Lean verifier yet.”（尚无 Lean 验证器。）② #64 用五个独立 random oracle 建模 BLAKE3。重排提交前后的文件内容一致。③ #63 提议固定 Lean 4.35.0，并检查公理依赖，复用 Ironwood 规范仍待完成。④ #60 的审阅指出，rho_nodup 假定不存在碰撞。Daira-Emma Hopwood 赞同删除这一表述，当前分支仍保留该定理和构造碰撞的 collisionOfRhoEq。⑤ Daniel Gorgonha 在 #66 中提议将 “three requirements”（三项要求）改为 “four requirements”（四项要求）。现有模型已比较 Pasta 原生支持、安全假设、数据依据的可靠程度和所需改动。选择交易指标时还要考虑能否一步完成。",
+  "interpretation": "样本回放可以检查这些具体输入上的 transcript、工作量证明和 Merkle 检查。Lean 从记录读取哈希结果，尚未独立计算 BLAKE3 或重新推导每个阶段的声明。由重复的 ρ 构造碰撞和假设碰撞不存在也有本质区别。这些材料不足以提高对钱包恢复安全性的判断。PCS 修订仅涉及文字和注释，未改动排名算法。",
+  "question": "独立计算哈希并重建各阶段声明后，回放结果是否仍一致？如何在明确的计算假设下界定重复 ρ 的风险？比较条件的计数何时会同步到原书？",
+  "items": [],
+  "references": [
+    "https://zcash.github.io/pqzcash/formal-verification/verification-plan.html",
+    "https://github.com/zcash/pqzcash/pull/67",
+    "https://github.com/zcash/pqzcash/blob/1d83e1e2246f1dd71395404d66425c08a587b772/PQZcash/Hinoki/Fixtures/README.md",
+    "https://github.com/zcash/pqzcash/blob/1d83e1e2246f1dd71395404d66425c08a587b772/PQZcash/Hinoki/Fixtures/MANIFEST.tsv",
+    "https://github.com/zcash/pqzcash/pull/64#discussion_r4940235578",
+    "https://github.com/zcash/pqzcash/compare/83406edf8ba04e6e08b784c648baa3cf30779136...72969b84c9eef6fefadd50b818ddd91755d03225",
+    "https://github.com/zcash/pqzcash/pull/63",
+    "https://github.com/zcash/pqzcash/blob/891e910aad5229da766b3b5f085e8433e3d3255f/book/src/formal-verification/verification-plan.md",
+    "https://github.com/zcash/pqzcash/pull/60#pullrequestreview-6345554139",
+    "https://github.com/zcash/pqzcash/pull/60#discussion_r4933946961",
+    "https://github.com/zcash/pqzcash/blob/6035b3d38af1c35fea470d453bb1d7181b0a1233/PQZcash/ToIronwood/RhoUniqueness.lean",
+    "https://github.com/zcash/pqzcash/pull/66",
+    "https://github.com/zcash/pqzcash/commit/55179f9b99267a88a27e2482bb1ad7577f648931",
+    "https://github.com/zcash/pqzcash/blob/a4ed7e0904c89dab2f6b2e6542bf03669f4400f1/ragu-pcs/pareto-model.py#L9473-L9489",
+    "https://github.com/zcash/pqzcash/blob/a4ed7e0904c89dab2f6b2e6542bf03669f4400f1/ragu-pcs/pareto-template.html#L2523-L2534",
+    "https://zcash.github.io/pqzcash/proof-systems/ragu-commitments.html"
+  ]
+}
