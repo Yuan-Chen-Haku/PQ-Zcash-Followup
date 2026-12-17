@@ -47,6 +47,25 @@ const reports=manifest.reports.map(id=>{
  assert([r.from,r.to].every(sha));r.references.forEach(url);return r;
 });
 unique(manifest.reports);
+const updates=manifest.chapterUpdates??[];
+assert(Array.isArray(updates));
+const links=[];
+for(const u of updates){
+ const report=reports.find(r=>r.id===u.report);
+ assert(report&&['open','merged','closed'].includes(u.status),'Unknown report or proposal status');
+ assert([u.en,u.zh].every(t=>typeof t==='string'&&t.trim()),'Expected bilingual chapter note');
+ assert(Array.isArray(u.chapters)&&u.chapters.length&&Array.isArray(u.prs)&&u.prs.length);
+ unique(u.chapters);unique(u.prs);
+ for(const i of u.chapters){
+  assert(Number.isInteger(i)&&book[i]?.id===i,'Unknown chapter in update');
+  for(const n of u.prs)links.push([u.report,i,n].join('/'));
+ }
+ for(const n of u.prs){
+  assert(Number.isSafeInteger(n)&&n>0&&report.references.some(url=>
+   url.split(/[?#]/)[0]==='https://github.com/zcash/pqzcash/pull/'+n),'Missing PR evidence in report');
+ }
+}
+unique(links);
 assert(reports.length&&reports[0].to===published,'First report must document this release');
 const data={book,terms,relations,versions,changes,manifest,reports,claims};
 const html=read('PQZcash.html');
