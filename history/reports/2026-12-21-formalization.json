@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-21-formalization",
+  "date": "2026-12-21",
+  "kind": "daily",
+  "title": "未合并动向 · 形式化验证的待证边界",
+  "en": "Open activity · What remains to be established in formal verification",
+  "from": "a4ed7e0904c89dab2f6b2e6542bf03669f4400f1",
+  "to": "a4ed7e0904c89dab2f6b2e6542bf03669f4400f1",
+  "summary": "上游 main 没有新的合并提交。Issue #71–#74 继续列出 ToIronwood balance arguments、Balance-subset 前置条件、Ironwood pool intermediate breaks 和 Pallas twist 到达比例等待证问题。Issue #27 已关闭并标记 Complete，但这些讨论都没有形成新的 proof、实现、测量或端到端 security bound。",
+  "fact": "① #71 讨论三个 ToIronwood balance arguments 尚未进入 Lean。② #72 讨论 Balance-subset 与 conservation 的前置条件。③ #73 记录 Ironwood pool 的 intermediate breaks 尚未完成 reductions。④ #74 要求证明 Pallas twist 上 HashToTwist_x 的到达比例。⑤ #27 已关闭并标记 Complete，#49 与 PR #60 有新 activity。上述条目均为未合并讨论，当前 published baseline 仍为 a4ed7e0。",
+  "interpretation": "这些 activity 细化了形式化验证所需的待证范围，却没有提供新的 merged proof、实现、独立测量或端到端 security bound。Issue #27 的 Complete 状态不能推出 NU8 已实现，也不能改变钱包迁移、恢复或资金安全判断。既有“形式化计划不等于证明完成”的判断维持。",
+  "question": "后续是否会把 #71–#74 的讨论转化为合并的 Lean statements、reductions 或可独立复算的比例证明？PR #60 的 balance、rho uniqueness 和 intermediate break 讨论何时形成可复查的实现或安全界限？",
+  "items": [],
+  "references": [
+    "https://github.com/zcash/pqzcash/issues/71",
+    "https://github.com/zcash/pqzcash/issues/72",
+    "https://github.com/zcash/pqzcash/issues/73",
+    "https://github.com/zcash/pqzcash/issues/74",
+    "https://github.com/zcash/pqzcash/issues/27",
+    "https://github.com/zcash/pqzcash/issues/49",
+    "https://github.com/zcash/pqzcash/pull/60",
+    "https://github.com/zcash/pqzcash/compare/a4ed7e0904c89dab2f6b2e6542bf03669f4400f1...74c271a0910a0eb5d60a96e25d8f34436a059101"
+  ]
+}
