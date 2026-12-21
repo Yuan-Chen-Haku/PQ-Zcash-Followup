@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "editorialDate": "2026-12-17",
+  "editorialDate": "2026-12-21",
   "source": "zcash/pqzcash",
   "branch": "main",
   "book": "https://zcash.github.io/pqzcash/",
@@ -43,6 +43,7 @@
     }
   ],
   "reports": [
+    "2026-12-21-formalization",
     "2026-12-17-recovery",
     "2026-12-16-lean",
     "2026-12-15-baseline"
@@ -58,9 +59,24 @@
     "history/claim-changes.json",
     "history/reports/2026-12-15-baseline.json",
     "history/reports/2026-12-16-lean.json",
-    "history/reports/2026-12-17-recovery.json"
+    "history/reports/2026-12-17-recovery.json",
+    "history/reports/2026-12-21-formalization.json"
   ],
   "chapterUpdates": [
+    {
+      "report": "2026-12-21-formalization",
+      "chapters": [
+        23,
+        41,
+        42
+      ],
+      "prs": [
+        60
+      ],
+      "status": "open",
+      "zh": "Issue #71–#74 细化了形式化验证的待证范围，包括 ToIronwood 余额参数、Balance-subset 与 conservation 的前置条件、Ironwood pool 的 intermediate breaks，以及 Pallas twist 上 HashToTwist_x 的到达比例。它们仍是未合并讨论，没有新的 proof、实现、测量或端到端 security bound。",
+      "en": "Issues #71–#74 narrow the remaining formal-verification questions around ToIronwood balance arguments, the prerequisites for Balance-subset and conservation, Ironwood pool intermediate breaks, and the reachability ratio of HashToTwist_x on the Pallas twist. They remain unmerged discussions and provide no new proof, implementation, measurement, or end-to-end security bound."
+    },
     {
       "report": "2026-12-17-recovery",
       "chapters": [
