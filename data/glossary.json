@@ -273,14 +273,15 @@
     "Hinoki",
     "Hinoki 哈希证明原型",
     "Hinoki",
-    "面向 Halo 2 电路的实验性证明后端，使用 BitZ 和 BEEP 生成单份证明。书中既有特定电路实测，也有其他电路的估算，协议选型仍需另查。",
-    "Hinoki is a measured hash-based prototype for Halo 2 circuits, with estimates for circuits beyond its benchmarks.",
+    "面向 Halo 2 电路的哈希证明后端。#35 记录了研究选型，协议配套仍见 #36。原型实测和其他电路的估算应分别阅读。",
+    "A hash-based backend for Halo 2, selected in issue #35. The protocol pairing remains tracked separately under #36.",
     [
       10,
       12,
       13,
       35,
-      21
+      21,
+      58
     ]
   ],
   [
@@ -479,8 +480,8 @@
     "Interim PQ Protocol",
     "过渡期抗量子协议",
     "Interim Post-Quantum Protocol",
-    "研究中计划优先推进的过渡方案。透明部分处理抗量子签名，屏蔽部分保留 Ironwood 池，为来自不同资金池的票据设计各自的支出证明。",
-    "This proposed first stage combines post-quantum transparent signatures with separate circuits for shielded funds entering or moving within Ironwood.",
+    "透明部分已通过 NU8 提供抗量子签名选项。屏蔽部分研究四个池的票据如何进入或留在 Ironwood。",
+    "NU8 enabled the transparent signature option. Shielded recovery and transfers remain under study.",
     [
       33,
       34,
@@ -533,7 +534,8 @@
     [
       41,
       42,
-      44
+      44,
+      59
     ]
   ],
   [
@@ -605,7 +607,8 @@
     [
       41,
       37,
-      42
+      42,
+      59
     ]
   ],
   [
@@ -637,12 +640,13 @@
     "BLAKE3",
     "BLAKE3 哈希函数",
     "BLAKE3",
-    "将输入压缩为摘要的哈希函数。Zoodles 草案在部分安全档位用它派生密钥、票据承诺和作废标识，更高目标下则另行评估更长摘要。",
-    "Zoodles models BLAKE3 for key derivation and note data at selected targets, switching hash choices at its higher target.",
+    "将输入压缩为摘要的哈希函数。Zoodles 草案在部分安全档位用它派生密钥、票据承诺和作废标识，更高目标下则另行评估更长摘要。 Hinoki 基础证明采用预言机模型，草案 #80 则在回放中重算哈希。",
+    "Zoodles models BLAKE3 for key derivation and note data at selected targets, switching hash choices at its higher target. Hinoki uses an oracle model, while draft #80 recomputes hashes during replay.",
     [
       44,
       47,
-      15
+      15,
+      58
     ]
   ],
   [
@@ -779,8 +783,8 @@
     "Bonsai",
     "Bonsai 哈希签名方案",
     "Bonsai",
-    "面向 Zcash 透明输出提出的实验性无状态哈希签名。书中还估算了将其验签放入屏蔽交易证明的成本，两种应用场景需要分开看。",
-    "Bonsai targets transparent spending, while a separate chapter estimates the cost of checking its signatures inside a shielded proof.",
+    "ZIP 274 定义的无状态哈希签名，用于花费抗量子透明输出。在屏蔽证明内验签的成本另有估算。",
+    "The stateless hash-based signature in ZIP 274 for post-quantum transparent spends. Shielded verification costs are modeled separately.",
     [
       50,
       34,
@@ -849,11 +853,12 @@
     "Lean 4",
     "Lean 4 定理证明工具",
     "Lean 4",
-    "可用来精确定义数学对象、陈述定理并由机器检查证明的工具。书中计划用它连接 Hinoki 验证器、恢复电路和账本性质的证明。",
-    "The proposed Lean 4 work would connect machine-checked claims about the verifier, recovery circuits and ledger.",
+    "由机器检查形式化定义与推导的工具。项目已用它验证部分基础组件和跨池输出的取值范围。",
+    "The project uses Lean 4 to check foundational results and a specific separation property for cross-pool outputs.",
     [
       57,
-      58
+      58,
+      59
     ]
   ],
   [
@@ -864,7 +869,8 @@
     "Formal verification checks precise claims against a model, with separate coverage for a design and its implementation.",
     [
       57,
-      58
+      58,
+      59
     ]
   ],
   [
@@ -901,6 +907,41 @@
       42,
       58,
       41
+    ]
+  ],
+  [
+    "HashToTwist_x",
+    "跨池输出映射",
+    "Hash to the twist",
+    "ToIronwood 用来源池和原票据的作废标识生成 ρ 的映射。第 4.2 节给出了有前提的取值范围证明。",
+    "The map used to derive ρ for a cross-pool output. Section 4.2 proves range separation under a stated condition.",
+    [
+      41,
+      59
+    ]
+  ],
+  [
+    "Witnessed key",
+    "有派生见证的密钥",
+    "Witnessed key",
+    "草案 #87 的用语。持有人保留了恢复陈述用来派生密钥的秘密材料。是否符合条件取决于具体派生过程。",
+    "In draft #87, the holder retains a secret from which the recovery statement derives the key.",
+    [
+      38,
+      39,
+      42
+    ]
+  ],
+  [
+    "Lone key",
+    "缺少派生见证的密钥",
+    "Lone key",
+    "草案 #87 的用语。持有人缺少对应派生秘密，单看是否导出过私钥无法判断。Orchard 与 Sapling 需要分别评估。",
+    "In draft #87 the holder lacks the required derivation secret. Coverage differs by pool and remains under discussion.",
+    [
+      38,
+      39,
+      42
     ]
   ]
 ]

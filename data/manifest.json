@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "editorialDate": "2026-12-21",
+  "editorialDate": "2026-12-23",
   "source": "zcash/pqzcash",
   "branch": "main",
   "book": "https://zcash.github.io/pqzcash/",
-  "published": "a4ed7e0904c89dab2f6b2e6542bf03669f4400f1",
+  "published": "f208e84ef8d7ff84bfa69ac8769e5d3089cf929b",
   "versions": [
     {
       "sha": "5295ee84ce836c3fcc53118477b0c7a4205ba77d",
@@ -40,9 +40,25 @@
       "date": "12.15",
       "pr": 61,
       "year": 2026
+    },
+    {
+      "sha": "1bf8167381e30066f859166a974d20c337339878",
+      "label": "Hinoki 基础证明",
+      "date": "12.22",
+      "pr": 64,
+      "year": 2026
+    },
+    {
+      "sha": "f208e84ef8d7ff84bfa69ac8769e5d3089cf929b",
+      "label": "跨池输出与透明签名",
+      "date": "12.23",
+      "pr": 60,
+      "year": 2026
     }
   ],
   "reports": [
+    "2026-12-23-proof-scope",
+    "2026-12-23-wallet",
     "2026-12-21-formalization",
     "2026-12-17-recovery",
     "2026-12-16-lean",
@@ -60,47 +76,134 @@
     "history/reports/2026-12-15-baseline.json",
     "history/reports/2026-12-16-lean.json",
     "history/reports/2026-12-17-recovery.json",
-    "history/reports/2026-12-21-formalization.json"
+    "history/reports/2026-12-21-formalization.json",
+    "history/reports/2026-12-23-proof-scope.json",
+    "history/reports/2026-12-23-wallet.json"
   ],
   "chapterUpdates": [
     {
-      "report": "2026-12-21-formalization",
+      "report": "2026-12-23-proof-scope",
+      "chapters": [
+        0,
+        10,
+        35
+      ],
+      "prs": [
+        60
+      ],
+      "status": "merged",
+      "zh": "目录把 Hinoki 前移。研究选型的依据来自 #35 的结案评论，#36 仍在跟踪 NU9 的协议组合。",
+      "en": "The contents now place Hinoki first among the three candidates. The selection is recorded in issue #35. Issue #36 still tracks the NU9 pairing."
+    },
+    {
+      "report": "2026-12-23-proof-scope",
       "chapters": [
         23,
+        57,
+        58
+      ],
+      "prs": [
+        63,
+        64,
+        84
+      ],
+      "status": "merged",
+      "zh": "Lean 4.35.0 工具链和基础证明已合并。#84 统一模块并移除 Clean 依赖。#81 和 #89 继续区分经典查询与量子查询下的结论。",
+      "en": "The Lean 4.35.0 toolchain and foundational proofs landed. #84 converted files to modules and removed Clean. Issues #81 and #89 track the scope of classical and quantum queries."
+    },
+    {
+      "report": "2026-12-23-proof-scope",
+      "chapters": [
         41,
+        42,
+        57,
+        59
+      ],
+      "prs": [
+        60
+      ],
+      "status": "merged",
+      "zh": "第 4.2 节已证明两类取值在给定条件下分离。跨池输出彼此是否会冲突、端到端余额完整性和 #74 的覆盖比例仍需各自的证据。",
+      "en": "Section 4.2 proves conditional separation. Cross-pool collisions, end-to-end balance integrity and the coverage question in #74 require separate evidence."
+    },
+    {
+      "report": "2026-12-23-proof-scope",
+      "chapters": [
+        21,
+        57,
+        58
+      ],
+      "prs": [
+        67,
+        80,
+        85,
+        86
+      ],
+      "status": "open",
+      "zh": "恢复测试已从 3 份扩至 12 份，Rust 接受 1 份、拒绝 11 份。后续草案分别重算 BLAKE3、解码证明和运行验证器首阶段。这些记录没有更新性能实测。",
+      "en": "The Rust fixtures grew from three runs to twelve, one accepted and eleven rejected. Follow-ups recompute BLAKE3, decode proofs and run the first verifier stage. Benchmark figures are unchanged."
+    },
+    {
+      "report": "2026-12-23-wallet",
+      "chapters": [
+        33,
+        34,
+        50
+      ],
+      "prs": [
+        60
+      ],
+      "status": "merged",
+      "zh": "原书已按 NU8 更新透明协议。Bonsai 可用于新型透明输出。屏蔽交易内的验签数字仍来自模型。",
+      "en": "The book now documents Bonsai for NU8 post-quantum transparent outputs. In-proof verification for shielded spends remains a cost model."
+    },
+    {
+      "report": "2026-12-23-wallet",
+      "chapters": [
+        36,
+        37,
+        38,
+        39,
+        40,
         42
       ],
       "prs": [
         60
       ],
-      "status": "open",
-      "zh": "Issue #71–#74 细化了形式化验证的待证范围，包括 ToIronwood 余额参数、Balance-subset 与 conservation 的前置条件、Ironwood pool 的 intermediate breaks，以及 Pallas twist 上 HashToTwist_x 的到达比例。它们仍是未合并讨论，没有新的 proof、实现、测量或端到端 security bound。",
-      "en": "Issues #71–#74 narrow the remaining formal-verification questions around ToIronwood balance arguments, the prerequisites for Balance-subset and conservation, Ironwood pool intermediate breaks, and the reachability ratio of HashToTwist_x on the Pallas twist. They remain unmerged discussions and provide no new proof, implementation, measurement, or end-to-end security bound."
+      "status": "merged",
+      "zh": "恢复草案明确了重算树的路径与锚点。关闭后追加的旧池记录被排除。禁止净存入和关闭票据创建是两项不同的限制。",
+      "en": "The merged text specifies paths and anchors and excludes records appended after closure. A net deposit ban alone still permits new notes."
     },
     {
-      "report": "2026-12-17-recovery",
+      "report": "2026-12-23-wallet",
       "chapters": [
-        57,
-        58
+        35,
+        38,
+        39,
+        42,
+        53,
+        55
       ],
       "prs": [
-        67
+        87
       ],
       "status": "open",
-      "zh": "草案记录了 Rust 验证器接受的一份恢复证明和拒绝的两份变体。Lean 回放仍依赖记录中的哈希结果，完整的 Lean 验证器尚未完成。",
-      "en": "The draft records one recovery proof accepted by the Rust verifier and two rejected variants. Lean replay still relies on recorded hash outputs. A complete Lean verifier remains unfinished."
+      "zh": "草案用 witnessed key 和 lone key 区分能否提供派生秘密。它未覆盖缺少见证的 Orchard 密钥，Sapling 的覆盖范围仍在讨论。另提议从两池树叶移除剩余密文摘要。",
+      "en": "Draft #87 distinguishes witnessed keys from lone keys. It excludes lone Orchard keys and leaves Sapling coverage open. It also proposes dropping the remaining ciphertext digest from both leaf formats."
     },
     {
-      "report": "2026-12-17-recovery",
+      "report": "2026-12-23-wallet",
       "chapters": [
-        21
+        37,
+        41,
+        53
       ],
       "prs": [
-        67
+        83
       ],
       "status": "open",
-      "zh": "三份 IronwoodRecovery 样本各为 61,806 字节，用来核对验证器接受或拒绝的结果。这组样本没有重新测量本节的证明耗时或峰值内存。",
-      "en": "The three IronwoodRecovery samples are 61,806 bytes each. They document verifier decisions and provide no new measurements of proving time or peak memory."
+      "zh": "提议澄清查看密钥与票据承诺的有效条件，并区分 ρ 和它的字节编码。共识规则没有因此改变。",
+      "en": "The proposal clarifies viewing-key and commitment checks and distinguishes ρ from its byte encoding. It establishes no consensus change."
     },
     {
       "report": "2026-12-17-recovery",
@@ -114,45 +217,28 @@
       "status": "open",
       "zh": "提议把 PCS 比较条件的数量从三项改为四项。现有模型已将数据依据的可靠程度单独计入，修正文案不会改变配置排名。",
       "en": "The proposal corrects the count of PCS comparison criteria from three to four. The model already treats evidence quality separately, so this wording change leaves rankings intact."
-    },
-    {
-      "report": "2026-12-16-lean",
-      "chapters": [
-        41,
-        42
-      ],
-      "prs": [
-        60
-      ],
-      "status": "open",
-      "zh": "审阅者指出，关于 ρ 唯一性的一个命题假定哈希碰撞不存在。即使能从重复的 ρ 推导出碰撞，仍需说明在给定模型中出现这种情况的可能性。",
-      "en": "Reviewers flagged a uniqueness claim that assumes hash collisions never occur. Deriving a collision from repeated ρ values still leaves the probability of that event to be bounded under explicit assumptions."
-    },
-    {
-      "report": "2026-12-16-lean",
-      "chapters": [
-        57,
-        58
-      ],
-      "prs": [
-        63,
-        64
-      ],
-      "status": "open",
-      "zh": "提议固定 Lean 版本并检查证明依赖的公理。分支也列出了有限域和 Merkle 树等基础组件，尚不能据此认定整个恢复电路已经通过验证。",
-      "en": "The proposals pin the Lean version and check the axioms used by proofs. Coverage of components such as finite fields and Merkle trees leaves the full recovery circuit to be verified."
-    },
-    {
-      "report": "2026-12-16-lean",
-      "chapters": [
-        23
-      ],
-      "prs": [
-        64
-      ],
-      "status": "open",
-      "zh": "分支将连接两个电路的随机权重单独建模，列出五个独立的随机预言机。这项建模工作没有给出新的端到端安全界限。",
-      "en": "The draft models the random weights linking the two circuits separately, bringing the model to five independent random oracles. It gives no new end-to-end security bound."
     }
-  ]
+  ],
+  "reportChapters": {
+    "2026-12-21-formalization": [
+      23,
+      41,
+      42
+    ],
+    "2026-12-17-recovery": [
+      57,
+      58,
+      21,
+      2,
+      3
+    ],
+    "2026-12-16-lean": [
+      41,
+      42,
+      57,
+      58,
+      23
+    ],
+    "2026-12-15-baseline": []
+  }
 }

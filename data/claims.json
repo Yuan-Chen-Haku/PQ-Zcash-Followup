@@ -2,25 +2,29 @@
   {
     "id": "lean",
     "question": "形式化验证完成了哪些工作？",
-    "current": "新设第 5 章，列出 Hinoki 验证器、恢复电路和账本性质的验证目标。",
-    "scope": "计划细化不能替代证明，安全状态不能因此升级。",
-    "latestEvidence": "a4ed7e0904c89dab2f6b2e6542bf03669f4400f1",
+    "current": "基础组件已有证明。给定池标识哈希非零的前提，ToIronwood 输出的 ρ 与 Ironwood 作废标识取值范围分离。",
+    "scope": "该定理未覆盖跨池输出彼此之间的碰撞。完整验证器、恢复电路和账本性质仍待验证。",
+    "latestEvidence": "f208e84ef8d7ff84bfa69ac8769e5d3089cf929b",
     "chapters": [
       57,
       58,
       23,
-      42
+      42,
+      59,
+      41
     ],
     "timeline": [
-      "op-001"
+      "op-001",
+      "op-010",
+      "op-011"
     ]
   },
   {
     "id": "rivals",
     "question": "候选证明系统的范围是否变化？",
-    "current": "首页并列三种候选，区分已测的 Hinoki 原型和另两项性能模型。",
-    "scope": "这次变化涉及研究范围。过渡期屏蔽协议依然没有选定证明系统。",
-    "latestEvidence": "7e8203d58d12104e3001901e33841208debe68d4",
+    "current": "比较任务 #35 以选择 Hinoki 结案。原书仍保留三个候选方案，#36 继续跟踪 NU9 的协议组合。",
+    "scope": "研究优先级已经改变。正式采用仍需协议决策与部署证据。",
+    "latestEvidence": "f208e84ef8d7ff84bfa69ac8769e5d3089cf929b",
     "chapters": [
       0,
       4,
@@ -29,7 +33,8 @@
       35
     ],
     "timeline": [
-      "op-002"
+      "op-002",
+      "op-012"
     ]
   },
   {
@@ -109,5 +114,37 @@
     "timeline": [
       "op-008"
     ]
+  },
+  {
+    "id": "transparent",
+    "question": "抗量子透明签名是否已在主网启用？",
+    "chapters": [
+      33,
+      34,
+      50
+    ],
+    "timeline": [
+      "op-013"
+    ],
+    "current": "NU8 在主网高度 3,685,000 启用抗量子透明输出，支出使用 Bonsai。",
+    "scope": "既有输出不会自动转换。屏蔽恢复及 Zoodles 验签成本仍应分开判断。",
+    "latestEvidence": "f208e84ef8d7ff84bfa69ac8769e5d3089cf929b"
+  },
+  {
+    "id": "recovery",
+    "question": "恢复旧池票据对关闭时点有什么要求？",
+    "chapters": [
+      36,
+      38,
+      39,
+      40,
+      42
+    ],
+    "timeline": [
+      "op-014"
+    ],
+    "current": "关闭后追加的记录不进入旧池的重算树。模型要求此后创建的票据不可花费。",
+    "scope": "这是恢复模型的要求，不能由此推断历史钱包均兼容，也不能推出 Sapling 和 Orchard 已关闭。",
+    "latestEvidence": "f208e84ef8d7ff84bfa69ac8769e5d3089cf929b"
   }
 ]
