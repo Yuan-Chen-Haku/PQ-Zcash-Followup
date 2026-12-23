@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-23-wallet",
+  "date": "2026-12-23",
+  "kind": "daily",
+  "title": "NU8 透明签名与旧钱包的恢复条件",
+  "en": "NU8 transparent signatures and recovery requirements for older wallets",
+  "from": "a4ed7e0904c89dab2f6b2e6542bf03669f4400f1",
+  "to": "f208e84ef8d7ff84bfa69ac8769e5d3089cf929b",
+  "summary": "主网已启用抗量子透明输出。屏蔽票据如何恢复仍在研究。钱包是否保留所需派生材料，可能影响某些拟议路径。",
+  "fact": "NU8 在主网区块 3,685,000 激活。#60 合入了重算树和恢复陈述的修订。主分支中，Orchard 和 Sapling 树叶仍含剩余密文摘要，Sapling 仍要求从父密钥派生。删除摘要、调整密钥派生和钱包兼容性分析列在后续草案 #87。",
+  "interpretation": "按 #87 的定义，witnessed key 的持有人能提供陈述所需的派生秘密，lone key 的持有人缺少该材料。草案未覆盖后一类 Orchard 密钥。Sapling 的情况尚未确定。仅凭“有私钥”或“曾经导出”都无法判断某个钱包的结果。",
+  "question": "#49 涉及的 FROST 钱包能否满足后续恢复条件？#82 估算见证从约 530 万降至 410 万比特，仍需原型和同条件实测。#83 的规范澄清和 #87 的钱包分类还需跟踪最终文本与实现。",
+  "items": [
+    "txt-013",
+    "txt-014"
+  ],
+  "references": [
+    "https://zfnd.org/nu8-is-live-post-quantum-signatures-arrive-on-zcash-mainnet",
+    "https://zips.z.cash/zip-0280",
+    "https://zips.z.cash/zip-0273",
+    "https://zips.z.cash/zip-0274",
+    "https://zips.z.cash/zip-0333",
+    "https://github.com/zcash/pqzcash/pull/60",
+    "https://github.com/zcash/pqzcash/pull/87",
+    "https://github.com/zcash/pqzcash/issues/49",
+    "https://github.com/zcash/pqzcash/issues/82",
+    "https://github.com/zcash/pqzcash/pull/83",
+    "https://zcash.github.io/pqzcash/interim-pq-protocol/shielded/commitment-tree-hash.html",
+    "https://zcash.github.io/pqzcash/interim-pq-protocol/shielded/orchard-recovery.html",
+    "https://zcash.github.io/pqzcash/interim-pq-protocol/shielded/sapling-recovery.html",
+    "https://zcash.github.io/pqzcash/zoodles/spend-authorization/bonsai.html",
+    "https://github.com/zcash/pqzcash/commit/f208e84ef8d7ff84bfa69ac8769e5d3089cf929b"
+  ]
+}
