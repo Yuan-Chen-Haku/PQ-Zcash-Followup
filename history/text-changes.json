@@ -186,5 +186,106 @@
     "source": "https://github.com/zcash/pqzcash/commit/bfe5b8866f029ea949927eeef11756d03a6c501c",
     "discussion": "https://github.com/zcash/pqzcash/pull/50",
     "node": "门槛 380 Mbps"
+  },
+  {
+    "id": "txt-010",
+    "i": 9,
+    "v": 5,
+    "a": "[ ] Fields and polynomials",
+    "b": "[x] Fields and polynomials",
+    "at": "verification-plan.md · 基础清单摘录",
+    "ids": [
+      57,
+      58,
+      23
+    ],
+    "type": "clarification",
+    "commit": "1bf8167381e30066f859166a974d20c337339878",
+    "pr": 64,
+    "source": "https://github.com/zcash/pqzcash/commit/1bf8167381e30066f859166a974d20c337339878",
+    "discussion": "https://github.com/zcash/pqzcash/pull/64",
+    "node": "基础证明"
+  },
+  {
+    "id": "txt-011",
+    "i": 10,
+    "v": 6,
+    "a": "No proof is written yet.",
+    "b": "This section holds machine-checked proofs",
+    "at": "book/src/formal-verification.md",
+    "ids": [
+      57,
+      58,
+      59,
+      41,
+      42
+    ],
+    "type": "clarification",
+    "commit": "f208e84ef8d7ff84bfa69ac8769e5d3089cf929b",
+    "pr": 60,
+    "source": "https://github.com/zcash/pqzcash/commit/f208e84ef8d7ff84bfa69ac8769e5d3089cf929b",
+    "discussion": "https://github.com/zcash/pqzcash/pull/60",
+    "node": "范围分离"
+  },
+  {
+    "id": "txt-012",
+    "i": 11,
+    "v": 6,
+    "a": "Kishu → Hinoki → Tanuki",
+    "b": "Hinoki → Tanuki → Kishu",
+    "at": "book/src/SUMMARY.md · 顺序摘要，与 Issue #35 对读",
+    "ids": [
+      0,
+      10,
+      24,
+      4,
+      35
+    ],
+    "type": "clarification",
+    "commit": "f208e84ef8d7ff84bfa69ac8769e5d3089cf929b",
+    "pr": 60,
+    "source": "https://github.com/zcash/pqzcash/commit/f208e84ef8d7ff84bfa69ac8769e5d3089cf929b",
+    "discussion": "https://github.com/zcash/pqzcash/issues/35#issuecomment-7918947796",
+    "node": "研究选型"
+  },
+  {
+    "id": "txt-013",
+    "i": 12,
+    "v": 6,
+    "a": "The interim protocol’s transparent part lets a transparent output be spent with a post-quantum signature.",
+    "b": "Since NU8, deployed by ZIP 280, a transparent output can be spent with a post-quantum signature.",
+    "at": "ragu-pcs/interim-transparent.md",
+    "ids": [
+      33,
+      34,
+      50
+    ],
+    "type": "clarification",
+    "commit": "f208e84ef8d7ff84bfa69ac8769e5d3089cf929b",
+    "pr": 60,
+    "source": "https://github.com/zcash/pqzcash/commit/f208e84ef8d7ff84bfa69ac8769e5d3089cf929b",
+    "discussion": "https://zfnd.org/nu8-is-live-post-quantum-signatures-arrive-on-zcash-mainnet",
+    "node": "NU8 透明签名"
+  },
+  {
+    "id": "txt-014",
+    "i": 13,
+    "v": 6,
+    "a": "Closed to note creation",
+    "b": "Rehashing excludes entries appended after closure",
+    "at": "ragu-pcs/commitment-tree-hash.md · 前后条件摘要",
+    "ids": [
+      36,
+      38,
+      39,
+      40,
+      42
+    ],
+    "type": "clarification",
+    "commit": "f208e84ef8d7ff84bfa69ac8769e5d3089cf929b",
+    "pr": 60,
+    "source": "https://github.com/zcash/pqzcash/commit/f208e84ef8d7ff84bfa69ac8769e5d3089cf929b",
+    "discussion": "https://github.com/zcash/pqzcash/pull/60",
+    "node": "旧池边界"
   }
 ]

@@ -12,7 +12,7 @@
     "notes": [
       "从一个问题入手。若量子计算机将来能有效求解离散对数，屏蔽交易的哪些证明和授权机制会受影响？第一章解释证明系统的依赖，第三章讨论过渡期的应对方案。",
       "首页列出三个重点候选。Kishu 走格密码路线，Hinoki 和 Tanuki 走哈希路线。比较时要逐项查看数字来源，分清原型的实测结果、模型估算和早期变体的实验。",
-      "读到“可能采用”时，分别查证谁提出了设计、哪些环节已经测试、哪些主张仍待证明。篇幅也不能代表优先级。首页特别提醒，对 Kishu 的描述可能偏多。"
+      "研究者在比较任务 #35 中明确选择了 Hinoki。原书仍列三种候选，NU9 的协议配套任务 #36 仍开放。阅读时要分清研究方向、协议规范和网络启用三个阶段。"
     ],
     "terms": [
       "Zcash",
@@ -28,6 +28,14 @@
       57
     ],
     "links": [
+      {
+        "name": "Issue #35 · Hinoki",
+        "url": "https://github.com/zcash/pqzcash/issues/35#issuecomment-7918947796"
+      },
+      {
+        "name": "Issue #36 · NU9",
+        "url": "https://github.com/zcash/pqzcash/issues/36"
+      },
       {
         "name": "研究仓库 · zcash/pqzcash",
         "url": "https://github.com/zcash/pqzcash"
@@ -83,7 +91,7 @@
     "url": "https://zcash.github.io/pqzcash/proof-systems/ragu-commitments.html",
     "zh": "Ragu 的承诺方案",
     "ask": "换一种承诺方案，会牵动 Ragu 的哪些成本？",
-    "answer": "候选方案要同时考察证明有多大、生成和验证要做多少工作、占用多少内存。原书把这些比较作为选型依据之一，尚未选定方案。",
+    "answer": "Ragu 的承诺方案要比较证明大小、生成和验证成本、内存与实现经验。这里谈的是 PCS 的取舍，#35 中的 Hinoki 选型针对交易证明系统。",
     "en": "Changing Ragu’s commitment scheme affects the proof sent across the network and the work done at each end. A comparison of candidates informs the decision without settling it.",
     "quote": "No scheme has been selected. The comparison is an input to that choice, beside implementation experience with each route.",
     "translation": "尚未选定任何方案。比较结果和各条路线的实现经验都会为选择提供参考。",
@@ -108,6 +116,14 @@
       27
     ],
     "links": [
+      {
+        "name": "Issue #35 · Hinoki",
+        "url": "https://github.com/zcash/pqzcash/issues/35#issuecomment-7918947796"
+      },
+      {
+        "name": "Issue #36 · NU9",
+        "url": "https://github.com/zcash/pqzcash/issues/36"
+      },
       {
         "name": "比较模型 · pareto-model.py",
         "url": "https://github.com/zcash/pqzcash/blob/main/ragu-pcs/pareto-model.py"
@@ -197,7 +213,7 @@
         "url": "https://github.com/LayerZero-Labs/akita"
       }
     ],
-    "num": "1.3",
+    "num": "1.5",
     "title": "Kishu"
   },
   {
@@ -230,7 +246,7 @@
       28
     ],
     "links": [],
-    "num": "1.3.1",
+    "num": "1.5.1",
     "title": "Kishu's Arithmetization"
   },
   {
@@ -268,7 +284,7 @@
         "url": "https://github.com/LayerZero-Labs/akita"
       }
     ],
-    "num": "1.3.2",
+    "num": "1.5.2",
     "title": "What Kishu Is Made Of"
   },
   {
@@ -300,7 +316,7 @@
       37
     ],
     "links": [],
-    "num": "1.3.3",
+    "num": "1.5.3",
     "title": "Writing Kishu Circuits"
   },
   {
@@ -338,7 +354,7 @@
         "url": "https://eprint.iacr.org/2020/1618"
       }
     ],
-    "num": "1.3.4",
+    "num": "1.5.4",
     "title": "Zero Knowledge for a Lattice Accumulation Step"
   },
   {
@@ -376,7 +392,7 @@
         "url": "https://github.com/zcash/pqzcash/blob/main/ragu-pcs/spike/booleanity_spike.py"
       }
     ],
-    "num": "1.3.5",
+    "num": "1.5.5",
     "title": "Kishu's Soundness Obligations"
   },
   {
@@ -384,15 +400,15 @@
     "url": "https://zcash.github.io/pqzcash/proof-systems/hinoki.html",
     "zh": "Hinoki 证明系统",
     "ask": "Hinoki 做出了原型，离协议选型还差什么？",
-    "answer": "Hinoki 已经能为 IronwoodJoinSplit 电路生成证明。实验提供了性能数据，安全性与协议选型仍需分别查证。",
-    "en": "Hinoki lets Halo 2 circuits use a hash-based prover. Its benchmark covers a specific circuit and cannot settle the protocol choice or the remaining security questions.",
+    "answer": "研究者在 #35 中选择了 Hinoki。原型已经能为 IronwoodJoinSplit 生成证明。NU9 仍需核对它与屏蔽协议的组合，解释安全假设、隐私保证和资源要求。",
+    "en": "Issue #35 records a preference for Hinoki. The prototype runs on IronwoodJoinSplit. Issue #36 still tracks the fit between the proof system and the shielded protocol.",
     "quote": "Its own documentation says that it still needs a soundness analysis.",
     "translation": "它自己的文档指出，仍然需要进行健全性分析。",
     "where": "开篇",
     "notes": [
       "读懂 Hinoki 可以从分工入手。Halo 2 电路描述一笔交易要满足的条件，Hinoki 负责证明这些条件得到满足。它用 BitZ 承诺数据，再用 BEEP 验证对这些数据的查询。",
       "交易里既有大整数运算，也有哈希计算。原型把两类任务放在不同的数学环境里处理，共用一份按位记录的私有数据，使验证者能检查两部分是否使用了相同的值。",
-      "这一版本直接生成一份证明，不需要累积多步证明。要判断它能否用于真实交易，还要看错误断言能否混过验证、证明是否泄露私有数据，以及协议最终选择了哪套方案。"
+      "这一路线直接生成一份证明。要判断能否用于真实交易，还需分别验证错误断言能否通过、证明能否保护私有数据，以及实际实现是否符合模型。"
     ],
     "terms": [
       "Hinoki",
@@ -410,6 +426,14 @@
     ],
     "links": [
       {
+        "name": "Issue #35 · Hinoki",
+        "url": "https://github.com/zcash/pqzcash/issues/35#issuecomment-7918947796"
+      },
+      {
+        "name": "Issue #36 · NU9",
+        "url": "https://github.com/zcash/pqzcash/issues/36"
+      },
+      {
         "name": "zcash/halo2 #1021 · Hinoki 实验后端",
         "url": "https://github.com/zcash/halo2/pull/1021"
       },
@@ -418,7 +442,7 @@
         "url": "https://github.com/zcash/orchard/pull/605"
       }
     ],
-    "num": "1.4",
+    "num": "1.3",
     "title": "Hinoki"
   },
   {
@@ -456,7 +480,7 @@
         "url": "https://github.com/zcash/halo2/pull/1021"
       }
     ],
-    "num": "1.4.1",
+    "num": "1.3.1",
     "title": "Hinoki's Arithmetization"
   },
   {
@@ -465,14 +489,15 @@
     "zh": "Hinoki 实测与估算",
     "ask": "同一份报告里，哪些耗时是实际跑出来的？",
     "answer": "先查电路、代码版本和掩码设置。混合证明器的 272 毫秒来自指定配置的实测，用其他电路的组件数量推算出的耗时要另列。",
-    "en": "The 272 ms result is a measurement of a masked hybrid prover on IronwoodJoinSplit. Projections for other circuits rely on an earlier prover without masking.",
+    "en": "The 272 ms result is a measurement of a masked hybrid prover on IronwoodJoinSplit. Projections for other circuits rely on an earlier prover without masking. Issue #82 gives preliminary Sapling cost estimates only.",
     "quote": "Hinoki is measured on one circuit, the IronwoodJoinSplit, at seven profiles of its opening.",
     "translation": "研究在一个电路 IronwoodJoinSplit 上，按七种承诺打开配置测量了 Hinoki。",
     "where": "开篇",
     "notes": [
       "先看原型版本。报告的主要基准在 M4 Max 上单线程运行，预热后取十次证明的中位数，不含电路合成。早期版本在同一配置下，无掩码耗时 353 毫秒，紧凑掩码耗时 386 毫秒。",
       "混合证明器使用较新的 orchard b869a8b 版本。单独存放二进制见证的列时，实测生成证明需 272 毫秒，验证约 70 毫秒。同版把这些列纳入算术打开时，生成证明需 306 毫秒。",
-      "测量页写到实测电路的树深为 32 层，并把待证明的陈述写成 27 层。第 3.2.2 节的陈述现写为 32 层。两处文字有出入，复用旧数据前需要核对所对应的版本。"
+      "测量页写到实测电路的树深为 32 层，并把待证明的陈述写成 27 层。第 3.2.2 节的陈述现写为 32 层。两处文字有出入，复用旧数据前需要核对所对应的版本。",
+      "成本讨论 #82 粗估 Hinoki 见证从约 530 万比特降至约 410 万比特，Kishu 电路按数位计可能减少约 21%。两者计量单位不同。估算误差可能超过余量，不能换算成已实现的提速。"
     ],
     "terms": [
       "Hinoki",
@@ -496,9 +521,13 @@
       {
         "name": "zcash/halo2 #1021 · Hinoki 实验后端",
         "url": "https://github.com/zcash/halo2/pull/1021"
+      },
+      {
+        "name": "Issue #82 · SaplingToIronwood",
+        "url": "https://github.com/zcash/pqzcash/issues/82"
       }
     ],
-    "num": "1.4.2",
+    "num": "1.3.2",
     "title": "Hinoki's Measurements and Estimates"
   },
   {
@@ -540,7 +569,7 @@
         "url": "https://eprint.iacr.org/2026/2770"
       }
     ],
-    "num": "1.4.3",
+    "num": "1.3.3",
     "title": "Hinoki's Protocol"
   },
   {
@@ -577,7 +606,7 @@
         "url": "https://github.com/zcash/halo2/pull/1021"
       }
     ],
-    "num": "1.4.3.1",
+    "num": "1.3.3.1",
     "title": "Key Generation and Witness Synthesis"
   },
   {
@@ -609,7 +638,7 @@
       22
     ],
     "links": [],
-    "num": "1.4.3.2",
+    "num": "1.3.3.2",
     "title": "Packing and Commitment"
   },
   {
@@ -642,7 +671,7 @@
       36
     ],
     "links": [],
-    "num": "1.4.3.3",
+    "num": "1.3.3.3",
     "title": "Circuit Checks"
   },
   {
@@ -673,7 +702,7 @@
       23
     ],
     "links": [],
-    "num": "1.4.3.4",
+    "num": "1.3.3.4",
     "title": "Integer Folds, Fingerprints, and GKR"
   },
   {
@@ -710,7 +739,7 @@
         "url": "https://eprint.iacr.org/2026/2770"
       }
     ],
-    "num": "1.4.3.5",
+    "num": "1.3.3.5",
     "title": "Binary Sum-Check and Ring Switching"
   },
   {
@@ -742,7 +771,7 @@
       20
     ],
     "links": [],
-    "num": "1.4.3.6",
+    "num": "1.3.3.6",
     "title": "BEEP Authentication"
   },
   {
@@ -779,7 +808,7 @@
         "url": "https://doi.org/10.4230/LIPIcs.ICALP.2018.14"
       }
     ],
-    "num": "1.4.3.7",
+    "num": "1.3.3.7",
     "title": "Sizes and Parameter Choices"
   },
   {
@@ -816,7 +845,7 @@
         "url": "https://github.com/zcash/orchard/pull/605"
       }
     ],
-    "num": "1.4.3.8",
+    "num": "1.3.3.8",
     "title": "Application Circuits and Reported Performance"
   },
   {
@@ -854,7 +883,7 @@
         "url": "https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-longfellow-00"
       }
     ],
-    "num": "1.4.3.9",
+    "num": "1.3.3.9",
     "title": "Zero Knowledge"
   },
   {
@@ -887,7 +916,7 @@
       58
     ],
     "links": [],
-    "num": "1.4.3.10",
+    "num": "1.3.3.10",
     "title": "Security"
   },
   {
@@ -925,7 +954,7 @@
         "url": "https://github.com/zcash/halo2/pull/1021"
       }
     ],
-    "num": "1.5",
+    "num": "1.4",
     "title": "Tanuki"
   },
   {
@@ -1008,14 +1037,15 @@
     "zh": "如何复现研究数据",
     "ask": "看到一个证明耗时，怎样查清它是测出来的还是算出来的？",
     "answer": "先追到生成这项数字的模型，再区分论文或规范常数、外部代码运行结果和模型计算。复现实测还要核对软件版本、补丁与运行条件。",
-    "en": "Trace a figure through the model to its inputs. The study records revisions and patches, and checks whether generated figures and selected claims still match the model.",
+    "en": "Trace a figure through the model to its inputs. The study records revisions and patches, and checks whether generated figures and selected claims still match the model. Issue #82 gives preliminary Sapling cost estimates only.",
     "quote": "The Akita runs take hours, and the benchmarks need an otherwise idle machine.",
     "translation": "运行 Akita 测试需要数小时，做基准测试时机器应当没有其他负载。",
     "where": "External checkouts",
     "notes": [
       "原书把数字和生成它们的模型连起来。一个页面可能同时出现论文给定的参数、脚本从原型测得的结果，以及用这两类输入外推的数值。复核时应逐项追溯。",
       "部分文字结论也有自动检查。例如，当模型不再支持一项比较，或受检查的文字被改写而标记未同步时，构建会失败，提醒维护者重读受影响的句子。",
-      "这些检查能发现文本与模型之间的不一致。要判断模型本身是否合适，还得另查采用的参数、原型修订和测试环境。读到速度变化时尤其要先对齐比较条件。"
+      "这些检查能发现文本与模型之间的不一致。要判断模型本身是否合适，还得另查采用的参数、原型修订和测试环境。读到速度变化时尤其要先对齐比较条件。",
+      "成本讨论 #82 粗估 Hinoki 见证从约 530 万比特降至约 410 万比特，Kishu 电路按数位计可能减少约 21%。两者计量单位不同。估算误差可能超过余量，不能换算成已实现的提速。"
     ],
     "terms": [
       "PCS",
@@ -1035,6 +1065,10 @@
       {
         "name": "生成图表与核对数据的模型",
         "url": "https://github.com/zcash/pqzcash/blob/main/ragu-pcs/pareto-model.py"
+      },
+      {
+        "name": "Issue #82 · SaplingToIronwood",
+        "url": "https://github.com/zcash/pqzcash/issues/82"
       }
     ],
     "num": "1.7",
@@ -1223,13 +1257,13 @@
     "url": "https://zcash.github.io/pqzcash/interim-pq-protocol.html",
     "zh": "过渡期抗量子协议",
     "ask": "为什么透明资金与屏蔽资金要分两条路径升级？",
-    "answer": "透明输出需要新的签名方式，屏蔽票据则要证明资金来源、支出权限和金额守恒。提案把两部分放在 v7 交易框架内，屏蔽路线统一创建 Ironwood 输出。",
-    "en": "The proposed v7 format accommodates new transparent signatures and shielded recovery circuits. The shielded paths accept notes from four pools and create Ironwood notes.",
+    "answer": "NU8 已为透明资金加入抗量子签名选项。屏蔽票据还要证明资金来源、支出权限和金额守恒，跨池恢复方案仍在研究。",
+    "en": "NU8 enabled post-quantum transparent outputs. The proposed shielded paths still need separate evidence for recovery and spending within Ironwood.",
     "quote": "The interim post-quantum protocol is the one intended to be deployed first.",
     "translation": "过渡期抗量子协议是计划首先部署的协议。",
     "where": "开篇",
     "notes": [
-      "读“先部署”时要区分研究者的设计顺序和网络实际启用日期。本节说明两条路线如何组合，交易格式和透明输出规则分别由 ZIP 248、ZIP 273 两份草案描述。",
+      "NU8 在主网区块 3,685,000 激活。查透明输出时看 ZIP 273、274 和 333，查部署范围时看 ZIP 280。",
       "透明部分要让收款人取得一种可以用抗量子签名花费的新输出。钱包最容易观察到的变化包括密钥派生、地址编码和签名流程，旧输出仍需单独区分。",
       "屏蔽部分按票据来自哪个池选择电路。Sprout、Sapling、Orchard 对应三种转入路径，Ironwood 自己则用池内转账电路。新票据统一落在 Ironwood 池里。"
     ],
@@ -1254,6 +1288,10 @@
       {
         "name": "ZIP 273 · 抗量子透明协议",
         "url": "https://zips.z.cash/zip-0273"
+      },
+      {
+        "name": "NU8 · Zcash Foundation",
+        "url": "https://zfnd.org/nu8-is-live-post-quantum-signatures-arrive-on-zcash-mainnet"
       }
     ],
     "num": "3",
@@ -1264,15 +1302,15 @@
     "url": "https://zcash.github.io/pqzcash/interim-pq-protocol/transparent.html",
     "zh": "透明协议",
     "ask": "支持抗量子透明地址，钱包只要换个签名算法吗？",
-    "answer": "钱包还要派生新的密钥和收款地址，管理已发放、待扫描的索引范围。透明协议草案保留了旧输出原来的花费方式。",
-    "en": "Bonsai covers signing. Wallets also need key derivation, receiver encoding and address discovery. The draft keeps the existing spending rules for legacy transparent outputs.",
-    "quote": "The interim protocol’s transparent part lets a transparent output be spent with a post-quantum signature.",
-    "translation": "过渡期协议的透明部分允许用抗量子签名花费透明输出。",
-    "where": "开篇",
+    "answer": "钱包还要支持密钥派生、收款地址编码和扫描。NU8 新增了可使用 Bonsai 签名的透明输出。已有透明输出不会自动换用新签名。",
+    "en": "NU8 added a transparent output type that uses Bonsai. Wallets need key derivation, receiver encoding and address discovery. Existing outputs retain their spending rules.",
+    "quote": "Bonsai is the hash-based signature scheme that post-quantum transparent outputs are spent with.",
+    "translation": "花费抗量子透明输出时，使用的是基于哈希的 Bonsai 签名方案。",
+    "where": "ZIP 274",
     "notes": [
-      "Bonsai 是基于哈希的候选签名方案。参数选择考虑了硬件钱包生成密钥与签名的耗时。对透明交易而言，签名由交易验证逻辑处理，与在屏蔽证明里验证签名的成本要分开看。",
-      "地址派生草案还涉及钱包如何发放新地址和发现收款。ZIP 273 也说明了只读钱包如何找到付给这类收款地址的款项。支持签名只是完整收付款体验的一部分。",
-      "本页仍将相关文稿写作审阅中的草案。核对下方来源可见，提交文稿的合并请求已合入仓库，ZIP 273 仍标为 Draft。文稿合入、提案定稿和网络启用是三个不同状态。"
+      "Zcash Foundation 确认 NU8 在主网高度 3,685,000 激活。ZIP 280 记录部署范围，ZIP 273 说明透明交易规则。",
+      "ZIP 274 定义 Bonsai 签名。ZIP 333 说明如何通过 ZIP 32 派生密钥，以及钱包要发放和扫描哪些地址。",
+      "屏蔽交易里验证同类签名需要另算电路成本。NU8 启用透明签名选项，并不代表屏蔽恢复电路已经部署。"
     ],
     "terms": [
       "Bonsai",
@@ -1289,20 +1327,24 @@
     ],
     "links": [
       {
-        "name": "ZIP 273 · 透明协议草案",
+        "name": "NU8 · Zcash Foundation",
+        "url": "https://zfnd.org/nu8-is-live-post-quantum-signatures-arrive-on-zcash-mainnet"
+      },
+      {
+        "name": "ZIP 280",
+        "url": "https://zips.z.cash/zip-0280"
+      },
+      {
+        "name": "ZIP 273",
         "url": "https://zips.z.cash/zip-0273"
       },
       {
-        "name": "透明协议文稿 · zips #1518",
-        "url": "https://github.com/zcash/zips/pull/1518"
+        "name": "ZIP 274",
+        "url": "https://zips.z.cash/zip-0274"
       },
       {
-        "name": "Bonsai 签名 · zips #1520",
-        "url": "https://github.com/zcash/zips/pull/1520"
-      },
-      {
-        "name": "透明密钥与地址派生 · zips #1521",
-        "url": "https://github.com/zcash/zips/pull/1521"
+        "name": "ZIP 333",
+        "url": "https://zips.z.cash/zip-0333"
       }
     ],
     "num": "3.1",
@@ -1313,14 +1355,14 @@
     "url": "https://zcash.github.io/pqzcash/interim-pq-protocol/shielded.html",
     "zh": "屏蔽协议",
     "ask": "Hinoki 已有实测，过渡期屏蔽协议已经选定它了吗？",
-    "answer": "尚未选定。原书分别讨论了要证明什么、用哪个原型做过测量，以及最终选择哪套证明系统。三件事的进度不同。",
-    "en": "Hinoki has benchmark results for IronwoodJoinSplit. The proposal retains Ironwood and specifies the statements to prove, while leaving proof-system selection open.",
+    "answer": "研究选型已有答复，正式采用仍待确认。#35 的关闭评论明确选择 Hinoki，原书本节仍保留“尚未选定”的表述。#36 继续跟踪屏蔽协议和证明系统能否配套。",
+    "en": "The closing comment on #35 selects Hinoki for further work. The chapter still leaves selection open, and #36 tracks the protocol pairing for NU9. Network adoption remains unconfirmed.",
     "quote": "No proof system has been selected yet.",
     "translation": "目前尚未选定任何证明系统。",
     "where": "开篇",
     "notes": [
       "方案保留 Ironwood 池，以便新票据看起来和既有票据相同。每笔交易单独携带一份或多份证明，省去跨证明合并的设计工作，让团队优先研究证明系统。",
-      "判断是否已经选型，可以分别查三处。协议页写明选择状态，IronwoodJoinSplit 页列出转账必须满足的条件，Hinoki 测量页则回答一个具体实现跑得多快。",
+      "读下方引文时请同时看 #35 的结案说明和 #36 的验收范围。前者回答团队优先推进什么，后者要求把证明系统与协议放在一起评估。",
       "总览仍称三条旧池恢复路线尚未计价，分节已给出初步运算量，还有一份安全论证草图。阅读时应保留这些材料各自的范围，不能由初算推断已有完整模型或正式证明。"
     ],
     "terms": [
@@ -1337,6 +1379,14 @@
       53
     ],
     "links": [
+      {
+        "name": "Issue #35 · Hinoki",
+        "url": "https://github.com/zcash/pqzcash/issues/35#issuecomment-7918947796"
+      },
+      {
+        "name": "Issue #36 · NU9",
+        "url": "https://github.com/zcash/pqzcash/issues/36"
+      },
       {
         "name": "ZIP 2005 · Ironwood 量子恢复能力",
         "url": "https://zips.z.cash/zip-2005"
@@ -1357,8 +1407,9 @@
     "where": "开篇",
     "notes": [
       "承诺树让钱包用一条短路径证明某张票据确实在池里。如果原先的哈希在新威胁模型下不能可靠地绑定这条路径，过渡方案就需要重新计算整棵树。",
-      "方案假定启用前 Sapling 和 Orchard 也已停止新增票据。与 Sprout 一样，这些静态树可提前算好顶层节点。Sprout 保留的旧哈希本来就不依赖离散对数，重算主要为节省电路成本。",
-      "本页为树节点选用 BLAKE3，把资金池、层级和位置纳入哈希计算。树节点与证明记录各有自己的哈希用途，调整证明系统的安全目标不一定要改变树的哈希。"
+      "方案假设 Sapling 和 Orchard 在过渡协议启用前已停止创建可花费票据。重算时丢弃关闭后追加的记录，因此旧池的树可以固定。禁止净流入本身还不足以满足这个前提。",
+      "本页为树节点选用 BLAKE3，把资金池、层级和位置纳入哈希计算。树节点与证明记录各有自己的哈希用途，调整证明系统的安全目标不一定要改变树的哈希。",
+      "草案只接受启用前一个区块末尾或之后的重算树根作为锚点。已关闭的池使用静态根，Ironwood 的树继续随新区块更新。"
     ],
     "terms": [
       "Merkle tree",
@@ -1395,7 +1446,8 @@
     "notes": [
       "电路需要检查输入票据、支出权限和金额守恒。举例说，若两张输入合计 10 个单位，两张新票据合计 9 个单位，公开的净流出值应为 1。这个数字表示差额，不会逐张公开金额。",
       "Ironwood 还会新增票据，所以模型采用深度为 32 的承诺树。对每张输入票据，路径每增加一层就需要再计算一次哈希。旧池停止新增后可用的简化办法不能直接套用。",
-      "本页给出研究模型所计算的转账条件。当前写法要求生成证明的一方能使用支出密钥。让设备单独签名、由主机在证明中验证签名的方式仍在讨论，本页没有计入这条路线。"
+      "本页给出研究模型所计算的转账条件。当前写法要求生成证明的一方能使用支出密钥。让设备单独签名、由主机在证明中验证签名的方式仍在讨论，本页没有计入这条路线。",
+      "新版陈述明确了重算树的有效路径。没有兄弟节点时，路径在这一层保留空位。根的有效时点由协议另行约束。"
     ],
     "terms": [
       "IronwoodJoinSplit",
@@ -1437,7 +1489,7 @@
     "notes": [
       "不能向池内净存入资金，与池里不再新增票据，是两种不同的条件。只要池内还可以转账，新的票据就可能出现。草案要求恢复路径启用前先固定这批历史记录。",
       "重算后的树叶同时记录承诺、临时公钥、密文前 52 字节与其余部分的摘要。电路用收款查看密钥解出这段密文，检查它描述的票据能否与承诺对应。备忘录不在该项检查之内。",
-      "作者还讨论了省略密文的替代设计，指出那会使绑定论证更弱。当前版本只给出初步电路规模，恢复交易的输入数量、钱包密钥的派生条件和部分边界情况仍有待核查。"
+      "当前陈述从支出密钥派生所需密钥，允许外部和内部地址。电路核对密文中的票据字段，未检查备忘录和认证标签。研究草案 #87 又提出精简树叶，见本页动态。"
     ],
     "terms": [
       "OrchardToIronwood",
@@ -1471,14 +1523,16 @@
     "zh": "从 Sapling 转入 Ironwood",
     "ask": "只有 Sapling 账户密钥的旧钱包，能否按草案完成恢复？",
     "answer": "原书把这种情况列为待解决问题。当前设计要求证明一次从父级密钥到子密钥的派生，只有账户密钥的持有人可能缺少这一步所需的信息。",
-    "en": "The proposed key check needs a parent key to establish a ZIP 32 derivation. Support for wallets that retain only an account key remains unresolved.",
+    "en": "The proposed key check needs a parent key to establish a ZIP 32 derivation. Support for wallets that retain only an account key remains unresolved. Issue #82 gives preliminary Sapling cost estimates only.",
     "quote": "Whether such a wallet can be served at all is open.",
     "translation": "这种钱包能否获得支持，仍是一个未决问题。",
     "where": "What is not settled",
     "notes": [
       "在原书假定的对手能力下，Sapling 的 Pedersen 承诺本身不足以唯一确定原票据。草案将密文纳入重算的承诺树，再由电路解开关键字段并检查票据与承诺是否一致。",
       "持有完整查看密钥的用户可以查账，权限本应止于查看。恢复电路还要验证支出密钥的派生关系，避免仅有查看权限的人凭查看信息满足支出条件。",
-      "钱包兼容性还有时间上的差异。Canopy 升级前后的票据记录随机数的方式不同，内部地址也可能需要多一步派生。草案没有保证每种旧钱包都能按同一流程恢复。"
+      "钱包兼容性还有时间上的差异。Canopy 升级前后的票据记录随机数的方式不同，内部地址也可能需要多一步派生。草案没有保证每种旧钱包都能按同一流程恢复。",
+      "当前树叶还保留其余密文的摘要，电路读取前 52 字节以核对票据。#87 提议移除该摘要，并修改派生要求。",
+      "成本讨论 #82 粗估 Hinoki 见证从约 530 万比特降至约 410 万比特，Kishu 电路按数位计可能减少约 21%。两者计量单位不同。估算误差可能超过余量，不能换算成已实现的提速。"
     ],
     "terms": [
       "SaplingToIronwood",
@@ -1502,6 +1556,10 @@
       {
         "name": "Zcash 协议规范",
         "url": "https://zips.z.cash/protocol/protocol.pdf"
+      },
+      {
+        "name": "Issue #82 · SaplingToIronwood",
+        "url": "https://github.com/zcash/pqzcash/issues/82"
       }
     ],
     "num": "3.2.4",
@@ -1520,7 +1578,7 @@
     "notes": [
       "密钥、票据承诺和作废标识都依靠哈希生成。恢复时可以沿用这些关系，再用重算后的树证明输入属于 Sprout。树叶只需保留原始承诺，减少了电路要处理的数据。",
       "作废标识（nullifier）让协议识别重复支出。沿用 Sprout 的记录，旧交易已经花过的票据就不能再用恢复路径花一次。交易的新输出则遵循 Ironwood 的票据规则。",
-      "原书给出的初算规模约为 IronwoodJoinSplit 的 47%，单位是模型中的数字位数，不能直接当作运行时间。树深、跨池记账以及这组哈希在量子对手下的论证仍待确认。"
+      "Sprout 重算树只保留 32 字节的票据承诺。初算规模约为 IronwoodJoinSplit 的 47%，单位为模型中的数字位数，不能直接换算为运行时间。"
     ],
     "terms": [
       "SproutToIronwood",
@@ -1561,7 +1619,7 @@
     "notes": [
       "ρ 读作 rho，是新票据中的一个字段。池内转账可以用输入票据的作废标识作为输出的 ρ。若两个输入来自不同的池，原先各自保证的唯一性无法直接延伸到合并后的输出。",
       "草案把来源池和旧作废标识一起送入哈希，再映射到 Pallas 曲线的二次扭曲曲线上。取其横坐标，可以让跨池生成的 ρ 避开池内转账使用的横坐标，减少两条路径之间的冲突。",
-      "跨池输出彼此的区分仍依赖哈希等假设。原书讨论了映射的例外情况，部分常数只做过数值检查。相关电路组件和完整的安全证明在这份草案中仍待完成。"
+      "本页开头仍保留早期的未证明说明。第 4.2 节已经给出范围分离的条件证明。两个跨池输出之间会不会产生相同的 ρ，仍需独立论证。"
     ],
     "terms": [
       "ρ",
@@ -1571,6 +1629,7 @@
       "IronwoodJoinSplit"
     ],
     "related": [
+      59,
       37,
       38,
       40,
@@ -1602,7 +1661,7 @@
     "notes": [
       "按原金额恰好花费一次，只能说明这笔钱在账面上没有凭空增加。还得确认是谁花了它。即使这两项成立，合法收款人也可能因恢复条件不兼容而无法花费。",
       "论证有一个很强的时间前提。在旧池仍可创建票据、旧电路仍接受支出的时期，作者假定无人具备求解相关离散对数的能力。后来固定的历史记录能否信赖，取决于这个前提。",
-      "可花费性部分只讨论了两类作废标识冲突。作者还需要给出严格的安全定义，单独论证支出权限，为量子对手给出相应界限，并把跨池记账纳入整体的金额守恒分析。"
+      "新模型开始描述区块中的费用、补贴和余额完整性。还需把每个旧池的支出条件与账本模型接起来，并分别检验谁有权支出、合法持有人能否花费。"
     ],
     "terms": [
       "Balance",
@@ -1612,6 +1671,7 @@
       "Discrete logarithm"
     ],
     "related": [
+      59,
       38,
       39,
       40,
@@ -1642,7 +1702,7 @@
     "where": "开篇",
     "notes": [
       "一张票据从创建到花费，钱包在后台持续证明它存在且尚未花掉。交易发生时，支出、输出和费用各自提供证明，再把中间结果合在一起核对收支。",
-      "在设计草案中，Zoodles 沿用 Tachyon 的交易组织方式，把余额检查放进携带证明的数据（PCD）中。Kishu 是作者建模时采用的证明系统，协议只要求能高效处理这种证明关系图。",
+      "Zoodles 草案沿用 Tachyon 的交易组织方式，在携带证明的数据（PCD）中检查金额范围。合并步骤把子节点金额相加，费用步骤检查费用和找零等金额。这项设计独立于过渡协议。",
       "跨池恢复时，需要公布从每个旧池取出的总额，供网络核对各池余额。原书还列出待解决的问题，包括怎样给每个输出分配唯一的 ρ，以及如何计算票据历史证明收尾时的成本。"
     ],
     "terms": [
@@ -1664,7 +1724,7 @@
         "url": "https://zips.z.cash/zip-0209"
       }
     ],
-    "num": "4",
+    "num": "5",
     "title": "Zoodles"
   },
   {
@@ -1702,7 +1762,7 @@
         "url": "https://zips.z.cash/zip-2005"
       }
     ],
-    "num": "4.1",
+    "num": "5.1",
     "title": "What Zoodles Hashes"
   },
   {
@@ -1733,7 +1793,7 @@
       56
     ],
     "links": [],
-    "num": "4.2",
+    "num": "5.2",
     "title": "The Epoch's Tachygram Set"
   },
   {
@@ -1770,7 +1830,7 @@
         "url": "https://ic-people.epfl.ch/~achiesa/docs/CT10.pdf"
       }
     ],
-    "num": "4.3",
+    "num": "5.3",
     "title": "Spend Authorization"
   },
   {
@@ -1808,7 +1868,7 @@
         "url": "https://zips.z.cash/zip-2005"
       }
     ],
-    "num": "4.3.1",
+    "num": "5.3.1",
     "title": "Hash Preimage"
   },
   {
@@ -1845,7 +1905,7 @@
         "url": "https://sphincs.art/"
       }
     ],
-    "num": "4.3.2",
+    "num": "5.3.2",
     "title": "leanSPHINCS"
   },
   {
@@ -1877,21 +1937,21 @@
       55
     ],
     "links": [],
-    "num": "4.3.3",
+    "num": "5.3.3",
     "title": "CAPSS"
   },
   {
     "id": 50,
     "url": "https://zcash.github.io/pqzcash/zoodles/spend-authorization/bonsai.html",
     "zh": "Bonsai 的两种用途",
-    "ask": "为透明输出提出的签名，放进屏蔽交易会多贵？",
-    "answer": "Bonsai 是透明输出的候选签名。书中另算了在 Zoodles 证明内验签的费用，这项比较没有确定最终协议会采用它。",
-    "en": "Bonsai was proposed for transparent outputs. The chapter estimates the cost of verifying a variant inside a shielded transaction and separately considers a proof of verification alone.",
-    "quote": "Bonsai’s authors state that its parameter set has no security proof and no outside review.",
-    "translation": "据 Bonsai 作者说明，这组参数尚无安全性证明，也未经过外部评审。",
-    "where": "开篇",
+    "ask": "Bonsai 已用于透明输出，能直接用透明签名成本估算屏蔽交易吗？",
+    "answer": "两处运行验签的环境不同。NU8 已支持用 Bonsai 花费抗量子透明输出，本节另行估算把验签放进屏蔽交易证明的代价。",
+    "en": "Bonsai signs post-quantum transparent spends under NU8. The shielded circuit figures model a different use and still depend on assumptions from an earlier design.",
+    "quote": "It has been audited by OtterSec and by Zellic.",
+    "translation": "OtterSec 和 Zellic 都对它进行过审计。",
+    "where": "Bonsai · ZIP 274",
     "notes": [
-      "阅读时要先认清版本。原书引用的 1459046 版规格使用 SHA-256 和 SHA-512，章节主要测算的候选组合换成 BLAKE2s 和 BLAKE2b-512，两者不能混用。",
+      "原书已补记两次外部审计。电路估算基于早期版本 1459046，把哈希换成 ZIP 274 的 BLAKE2s 和 BLAKE2b-512。消息和摘要截断方式尚未逐一对齐，估算仍有版本限制。",
       "这组参数下，一份签名有 7,812 字节。固定数位总和使每层验签的哈希链步数都相同，设计证明电路时能预先确定规模，模型还没计入分配链步骤的开销。",
       "按章节默认安全档、单核和零知识条件，Kishu 为两笔支出和两个输出生成交易证明预计用时 0.782 秒。单独给验签过程做一份证明属于另一项任务，所需时间应另查。"
     ],
@@ -1910,11 +1970,19 @@
     ],
     "links": [
       {
+        "name": "ZIP 274 · Bonsai",
+        "url": "https://zips.z.cash/zip-0274"
+      },
+      {
+        "name": "NU8 · Zcash Foundation",
+        "url": "https://zfnd.org/nu8-is-live-post-quantum-signatures-arrive-on-zcash-mainnet"
+      },
+      {
         "name": "Valar Group · Bonsai 实验规格",
         "url": "https://github.com/valargroup/bonsai"
       }
     ],
-    "num": "4.3.4",
+    "num": "5.3.4",
     "title": "Bonsai"
   },
   {
@@ -1951,7 +2019,7 @@
         "url": "https://github.com/servil-software-factory/blincs-paper"
       }
     ],
-    "num": "4.3.5",
+    "num": "5.3.5",
     "title": "BLINCS"
   },
   {
@@ -1988,7 +2056,7 @@
         "url": "https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.205.pdf"
       }
     ],
-    "num": "4.3.6",
+    "num": "5.3.6",
     "title": "SLH-DSA at NIST Level 3"
   },
   {
@@ -2004,7 +2072,8 @@
     "notes": [
       "票据预先承诺量子密钥 qk。在本节关注的硬件钱包路径下，恢复时同时检查随机化密钥下的 RedDSA 签名和对交易摘要的知识签名，后者要求持有人掌握与 qk 对应的秘密 qsk。",
       "在 use_qsk=true 路径，硬件钱包保留 qsk，联网主机使用查看材料证明其余部分。如果一组 FROST 钱包共享 qsk，在离散对数可解的假设下，取得任一设备的 qsk 就可能破坏门限保护。",
-      "本节恢复成本模型假设旧池停止新增票据后重建 27 层树。池内转账的 IronwoodJoinSplit 要容纳新票据，采用 32 层。两处数字对应的场景不同，不能直接当作同一参数的历史版本。"
+      "本节恢复成本模型假设旧池停止新增票据后重建 27 层树。池内转账的 IronwoodJoinSplit 要容纳新票据，采用 32 层。两处数字对应的场景不同，不能直接当作同一参数的历史版本。",
+      "Issue #49 跟踪已发布的 FROST 钱包如何处理 use_qsk。兼容性取决于具体派生方式和软件版本，不能仅凭支持门限签名作判断。"
     ],
     "terms": [
       "Ironwood",
@@ -2024,9 +2093,13 @@
       {
         "name": "ZIP 2005 · Ironwood 的量子恢复机制",
         "url": "https://zips.z.cash/zip-2005"
+      },
+      {
+        "name": "FROST · Issue #49",
+        "url": "https://github.com/zcash/pqzcash/issues/49"
       }
     ],
-    "num": "4.3.7",
+    "num": "5.3.7",
     "title": "Recovery from Ironwood"
   },
   {
@@ -2067,7 +2140,7 @@
         "url": "https://zips.z.cash/zip-2005"
       }
     ],
-    "num": "4.3.8",
+    "num": "5.3.8",
     "title": "Recovery from Tachyon"
   },
   {
@@ -2109,7 +2182,7 @@
         "url": "https://zips.z.cash/zip-2005"
       }
     ],
-    "num": "4.3.9",
+    "num": "5.3.9",
     "title": "Hardware Wallets"
   },
   {
@@ -2147,7 +2220,7 @@
         "url": "https://zips.z.cash/zip-0209"
       }
     ],
-    "num": "4.4",
+    "num": "5.4",
     "title": "Soundness under Recursion"
   },
   {
@@ -2155,13 +2228,13 @@
     "url": "https://zcash.github.io/pqzcash/formal-verification.html",
     "zh": "形式化验证",
     "ask": "书里已经有形式化验证章节，是否意味着候选方案的安全性已获证明？",
-    "answer": "在本次查阅的版本中，本章列出了用 Lean 4 验证候选设计的计划，尚未写出这些证明。读者需要逐项核对证明对象和覆盖范围。",
-    "en": "The chapter sets out a plan for machine-checked proofs in Lean 4. It distinguishes mathematical claims about a design from claims about the software that implements it.",
-    "quote": "No proof is written yet.",
-    "translation": "目前还没有写出任何证明。",
+    "answer": "已有可由机器检查的局部证明。第 4.2 节证明了跨池输出的 ρ 与 Ironwood 作废标识取值范围分离。整个验证器、各条恢复路径和账本安全仍需分别验证。",
+    "en": "The Lean library now includes proofs of specific properties. Section 4.2 separates cross-pool output ρ from Ironwood nullifiers under an explicit hypothesis. End-to-end verification remains open.",
+    "quote": "This section holds machine-checked proofs of claims that the rest of this book makes about the candidate designs.",
+    "translation": "本节收录经机器检查的证明，对应书中其他部分对候选设计提出的主张。",
     "where": "开篇",
     "notes": [
-      "这里要验证的是书中对候选方案提出的具体主张。作者计划用 Lean 4 写下定义、假设和推导，让机器检查每一步能否由已有条件推出。",
+      "先读第 4.1 节的计划，再对照第 4.2 节的定理。Lean 4 会检查推导能否由定义和假设得出，读者还要核对假设在实际参数下是否成立。",
       "判断一项证明能否用于眼前的问题，需要看它覆盖哪条性质、采用什么模型、依赖哪些假设，还要核对参数和规范版本。修改参数后，原有证明能否沿用需要重新确认。",
       "设计和实现分开核查。即使数学模型中的验证器满足某项性质，也需要证据说明实际代码与模型相符。本章的进度说明只适用于这里规划的验证工作。"
     ],
@@ -2172,9 +2245,10 @@
       "Ironwood"
     ],
     "related": [
+      59,
+      58,
       23,
-      42,
-      58
+      42
     ],
     "links": [
       {
@@ -2182,7 +2256,7 @@
         "url": "https://zcash.github.io/pqzcash/formal-verification/verification-plan.html"
       }
     ],
-    "num": "5",
+    "num": "4",
     "title": "Formal Verification"
   },
   {
@@ -2190,8 +2264,8 @@
     "url": "https://zcash.github.io/pqzcash/formal-verification/verification-plan.html",
     "zh": "Hinoki 验证器、恢复电路与账本安全的验证计划",
     "ask": "从“验证器接受了证明”到“账本里的资金仍然安全”，中间还要证明什么？",
-    "answer": "计划先把验证器、编译器和电路的检查连起来，再分别论证跨池余额完整性、支出权限和可支出性。原书列的是研究目标和工作清单。",
-    "en": "The proposed verification work connects accepted Hinoki proofs to statements about recovery circuits and, in turn, to ledger properties. The checklist sets out dependencies and limits for an initial effort.",
+    "answer": "工作已进入基础组件验证。55 个清单项中有 6 个打勾，涉及工具链、依赖、检查机制、有限域和随机预言机。各项工作量不同，不能按数量计算安全验证完成率。",
+    "en": "Six of 55 checklist items are marked complete, covering tooling and foundations. The checklist assigns no weights. Verification still needs to connect the verifier, compiled circuits and ledger.",
     "quote": "It is a rough plan to agree on before work starts, not a schedule.",
     "translation": "这是一份有待在开工前商定的初步计划，不是时间表。",
     "where": "开篇",
@@ -2212,7 +2286,8 @@
       23,
       37,
       42,
-      57
+      57,
+      59
     ],
     "links": [
       {
@@ -2220,7 +2295,48 @@
         "url": "https://zcash.github.io/pqzcash/interim-pq-protocol/shielded/ironwood-joinsplit.html"
       }
     ],
-    "num": "5.1",
+    "num": "4.1",
     "title": "Formalizing the Hinoki Verifier, Recovery Circuits, and Ledger Security"
+  },
+  {
+    "id": 59,
+    "url": "https://zcash.github.io/pqzcash/formal-verification/hash-to-twist.html",
+    "zh": "跨池输出的 ρ 与池内标识",
+    "ask": "两个来源不同的标识可以分开，是否意味着所有输出都唯一？",
+    "answer": "这里只证明一件事。在给定假设下，跨池转入生成的 ρ 不会等于 Ironwood 池的任何作废标识。两笔跨池转入之间的 ρ 是否会相同，仍是另一个问题。",
+    "en": "Under a nonzero condition on each pool identifier’s hash, a ToIronwood output’s ρ cannot be an Ironwood nullifier. This theorem leaves collisions among cross-pool outputs outside its scope.",
+    "quote": "It says nothing of the page’s second claim, about collisions.",
+    "translation": "它没有涉及该页的第二项主张，即碰撞问题。",
+    "where": "结尾",
+    "notes": [
+      "池内转账把输入票据的作废标识用作输出的 ρ。跨池转入用另一种规则生成 ρ。第一个问题是这两组取值会不会重叠。",
+      "定理要求各来源池标识单独哈希到域后不为零。要等 ZIP 编号确定域分隔符后，才能对最终参数核对这个条件。",
+      "原书还列出一项由编译代码检查的依赖。读者可沿下方链接查看定理和信任边界。该结果没有覆盖整条恢复路径。"
+    ],
+    "terms": [
+      "ρ",
+      "Nullifier",
+      "Lean 4",
+      "Formal verification",
+      "HashToTwist_x"
+    ],
+    "related": [
+      41,
+      42,
+      57,
+      58
+    ],
+    "links": [
+      {
+        "name": "Lean · HashToTwist",
+        "url": "https://github.com/zcash/pqzcash/blob/f208e84ef8d7ff84bfa69ac8769e5d3089cf929b/PQZcash/ToIronwood/HashToTwist.lean"
+      },
+      {
+        "name": "Lean · TrustBoundary",
+        "url": "https://github.com/zcash/pqzcash/blob/f208e84ef8d7ff84bfa69ac8769e5d3089cf929b/PQZcash/TrustBoundary.lean"
+      }
+    ],
+    "num": "4.2",
+    "title": "The Hash to the Twist"
   }
 ]
